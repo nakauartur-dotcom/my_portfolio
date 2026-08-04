@@ -1,0 +1,369 @@
+"use client";
+
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowLeft, ArrowRight, Play, X } from "@phosphor-icons/react";
+import { useLanguage } from "@/components/language-provider";
+import { SectionHeading } from "@/components/section-heading";
+import { StampBadge } from "@/components/doodles";
+import { useSpringy } from "@/components/springy";
+import type { WorkItemData } from "@/i18n/translations";
+
+gsap.registerPlugin(ScrollTrigger);
+
+type WorkItem = WorkItemData;
+
+function Lightbox({
+  items,
+  index,
+  onClose,
+  onNavigate,
+}: {
+  items: WorkItem[];
+  index: number;
+  onClose: () => void;
+  onNavigate: (next: number) => void;
+}) {
+  const { t } = useLanguage();
+  const item = items[index];
+  const prevRef = useSpringy<HTMLButtonElement>(1.07);
+  const nextRef = useSpringy<HTMLButtonElement>(1.07);
+
+  const go = useCallback(
+    (dir: 1 | -1) => {
+      onNavigate((index + dir + items.length) % items.length);
+    },
+    [index, items.length, onNavigate]
+  );
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") go(1);
+      if (e.key === "ArrowLeft") go(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [go, onClose]);
+
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, []);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
+      className="fixed inset-0 z-70 flex flex-col bg-night/97 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label={item.title}
+      onClick={onClose}
+    >
+      <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between px-5 py-4 md:px-8 md:py-5">
+        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-mist">
+          {item.title}
+        </p>
+        <button
+          type="button"
+          onClick={onClose}
+          className="flex items-center gap-2 text-sm text-mist transition-colors hover:text-cream"
+          aria-label={t.lightbox.close}
+        >
+          <X size={18} weight="regular" />
+          <span className="hidden md:inline">ESC</span>
+        </button>
+      </div>
+
+      <div
+        className="flex flex-1 items-center justify-center px-5 md:px-8"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="w-full max-w-5xl">
+          <div className="relative flex items-center justify-center bg-ember">
+            <video
+              key={item.video}
+              src={item.video}
+              poster={item.poster}
+              controls
+              autoPlay
+              playsInline
+              className="max-h-[70dvh] w-auto max-w-full bg-black object-contain"
+            />
+          </div>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="font-serif text-2xl text-cream md:text-3xl">{item.title}</p>
+              <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.22em] text-sage">
+                {item.category} · {item.duration}
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                ref={prevRef}
+                onClick={() => go(-1)}
+                className="flex items-center gap-2 border border-cream/20 px-4 py-2.5 text-sm text-cream transition-colors hover:border-cream/50"
+                aria-label={t.lightbox.prev}
+              >
+                <ArrowLeft size={16} />
+                <span className="hidden sm:inline">{t.lightbox.prev}</span>
+              </button>
+              <button
+                type="button"
+                ref={nextRef}
+                onClick={() => go(1)}
+                className="flex items-center gap-2 border border-cream/20 px-4 py-2.5 text-sm text-cream transition-colors hover:border-cream/50"
+                aria-label={t.lightbox.next}
+              >
+                <span className="hidden sm:inline">{t.lightbox.next}</span>
+                <ArrowRight size={16} />
+              </button>
+            </div>
+          </div>
+          <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.22em] text-mist/70">
+            {t.lightbox.note}
+          </p>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+const FLOAT = [-0.9, 0.7, -0.4, 1.1, -0.7, 0.5, -0.2];
+
+function FilmFrame({
+  item,
+  index,
+  onOpen,
+}: {
+  item: WorkItem;
+  index: number;
+  onOpen: (index: number) => void;
+}) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const node = wrapRef.current;
+    if (!node) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "220px 0px" }
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (inView) video.play().catch(() => {});
+    else video.pause();
+  }, [inView]);
+
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(index)}
+      aria-label={`${item.title}, ${item.category}`}
+      className="group relative shrink-0 overflow-hidden bg-ember text-left shadow-[0_30px_80px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out hover:z-30 group-hover:scale-[1.05] hover:shadow-[0_44px_100px_rgba(0,0,0,0.6)]"
+      style={{ rotate: `${FLOAT[index % FLOAT.length]}deg` }}
+    >
+      <div
+        ref={wrapRef}
+        className="relative h-[58dvh] max-h-[520px] w-[31.8dvh] max-w-[288px] overflow-hidden"
+      >
+        <Image
+          src={item.poster}
+          alt={item.title}
+          fill
+          unoptimized
+          sizes="(max-width: 1024px) 40vw, 280px"
+          className="object-cover"
+        />
+        <video
+          ref={videoRef}
+          src={item.video}
+          poster={item.poster}
+          muted
+          loop
+          playsInline
+          preload="none"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-transparent" />
+        <div className="absolute inset-0 flex items-center justify-center">
+          <span className="flex h-12 w-12 items-center justify-center border border-cream/30 bg-night/40 text-cream backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-sage group-hover:bg-sage group-hover:text-night">
+            <Play size={18} weight="fill" className="ml-0.5" />
+          </span>
+        </div>
+      </div>
+      <div className="flex w-full items-center justify-between gap-3 overflow-hidden border-t border-mist/15 bg-night/85 px-3 py-2">
+        <span className="flex min-w-0 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-mist">
+          <span className="shrink-0 text-sage">{String(index + 1).padStart(2, "0")}</span>
+          <span className="truncate">{item.title}</span>
+        </span>
+        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-mist/70">
+          {item.category} · {item.duration}
+        </span>
+      </div>
+    </button>
+  );
+}
+
+function FilmStrip({
+  items,
+  onOpen,
+}: {
+  items: WorkItem[];
+  onOpen: (index: number) => void;
+}) {
+  const { t } = useLanguage();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const counterRef = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const track = trackRef.current;
+    if (!root || !track) return;
+
+    const getDistance = () => Math.max(0, track.scrollWidth - window.innerWidth);
+
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      root.style.overflow = "auto";
+      root.style.height = "auto";
+      gsap.set(track, { clearProps: "all", position: "static" });
+    });
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      root.style.overflow = "hidden";
+      root.style.height = "100dvh";
+
+      gsap.set(barRef.current, { scaleX: 0 });
+
+      const tween = gsap.to(track, { x: () => -getDistance(), ease: "none" });
+
+      const st = ScrollTrigger.create({
+        trigger: root,
+        start: "top top",
+        end: () => "+=" + (getDistance() + window.innerHeight),
+        pin: true,
+        scrub: 1,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        animation: tween,
+        onUpdate: (self) => {
+          if (barRef.current) gsap.set(barRef.current, { scaleX: self.progress });
+          if (counterRef.current) {
+            const i = Math.min(
+              items.length - 1,
+              Math.max(0, Math.round(self.progress * (items.length - 1)))
+            );
+            counterRef.current.textContent = `${String(i + 1).padStart(2, "0")} / ${String(
+              items.length
+            ).padStart(2, "0")}`;
+          }
+        },
+      });
+
+      return () => st.kill();
+    });
+
+    return () => mm.revert();
+  }, [items]);
+
+  return (
+    <div ref={rootRef} className="relative flex h-[100dvh] items-center overflow-hidden">
+      <div className="pointer-events-none absolute left-5 top-5 z-20 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-mist/70 md:left-8">
+        <span ref={counterRef}>01 / {String(items.length).padStart(2, "0")}</span>
+        <span className="h-px w-6 bg-mist/40" aria-hidden="true" />
+        <span>35mm reels</span>
+      </div>
+
+      <div className="pointer-events-none absolute right-6 top-5 z-20 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-mist/70 md:right-10">
+        <span>{t.work.label}</span>
+        <ArrowRight size={14} />
+      </div>
+
+      <div ref={trackRef} className="flex h-full items-center">
+        <div className="film-base relative flex h-[76dvh] items-center gap-10 overflow-hidden pl-12 pr-10">
+          <div className="film-holes absolute left-0 right-0 top-3.5" aria-hidden="true" />
+          <div className="film-holes absolute bottom-3.5 left-0 right-0" aria-hidden="true" />
+          {items.map((item, i) => (
+            <FilmFrame key={item.title} item={item} index={i} onOpen={onOpen} />
+          ))}
+        </div>
+
+        <div
+          className="film-base relative -ml-3 h-[76dvh] w-[38vw] shrink-0 overflow-hidden"
+          aria-hidden="true"
+        >
+          <div className="film-holes absolute left-0 right-0 top-3.5" />
+          <div className="film-holes absolute bottom-3.5 left-0 right-0" />
+        </div>
+      </div>
+
+      <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 h-px bg-mist/30" aria-hidden="true">
+        <div ref={barRef} className="h-full w-full origin-left bg-sage/80" />
+      </div>
+    </div>
+  );
+}
+
+export function Work() {
+  const { t } = useLanguage();
+  const [active, setActive] = useState<number | null>(null);
+  const items = t.work.items;
+
+  return (
+    <section id="work" className="relative">
+      <div className="mx-auto max-w-[1400px] px-5 pt-24 md:px-8 md:pt-36">
+        <SectionHeading
+          index="02"
+          label={t.work.label}
+          title={t.work.title}
+          sub={t.work.sub}
+          note="press play"
+        />
+      </div>
+
+      <FilmStrip items={items} onOpen={setActive} />
+
+      <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-8 md:py-32">
+        <div className="flex flex-wrap items-center justify-between gap-10 border-t border-cream/15 pt-8">
+          <p className="font-hand text-4xl leading-none text-cream md:text-5xl">
+            {t.work.endNote}
+          </p>
+          <div className="flex items-center gap-10">
+            <StampBadge text={t.work.stamp} className="h-24 w-24 text-sage md:h-28 md:w-28" />
+          </div>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {active !== null && (
+          <Lightbox
+            items={items}
+            index={active}
+            onClose={() => setActive(null)}
+            onNavigate={setActive}
+          />
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
