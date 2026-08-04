@@ -68,11 +68,6 @@ const en = {
         value: "Zoom F6 + boom",
         note: "Clean audio recorded separately, synced in post.",
       },
-      {
-        title: "Air",
-        value: "DJI Mavic 3 Pro",
-        note: "Cinematic drone shots, licensed and insured.",
-      },
     ],
   },
   work: {
@@ -277,11 +272,6 @@ const pl: typeof en = {
         title: "Dźwięk",
         value: "Zoom F6 + boom",
         note: "Czyste audio nagrywane osobno, synchronizowane w postprodukcji.",
-      },
-      {
-        title: "Z powietrza",
-        value: "DJI Mavic 3 Pro",
-        note: "Kinowe ujęcia z drona, licencjonowane i ubezpieczone.",
       },
     ],
   },

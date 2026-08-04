@@ -2,10 +2,9 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
+  UserFocus,
   CalendarBlank,
   FilmReel,
-  FilmSlate,
-  Images,
   InstagramLogo,
 } from "@phosphor-icons/react";
 import gsap from "gsap";
@@ -25,8 +24,8 @@ const NAV_ITEMS = [
   { id: "book", key: "book" as const },
 ];
 
-const NAV_ICONS: Record<(typeof NAV_ITEMS)[number]["key"], typeof Images> = {
-  about: Images,
+const NAV_ICONS: Record<(typeof NAV_ITEMS)[number]["key"], typeof UserFocus> = {
+  about: UserFocus,
   work: FilmReel,
   book: CalendarBlank,
 };
@@ -135,17 +134,17 @@ export function Header() {
         <a
           href="#top"
           onClick={(e) => anchor(e, "top")}
-          className="group flex items-center gap-3 text-cream"
+          className="group relative flex items-center gap-3 text-cream"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-cream/25 bg-ember text-sage transition-transform duration-500 ease-out group-hover:-rotate-12">
-            <FilmSlate size={20} weight="fill" />
-          </span>
           <span className="flex flex-col leading-none">
             <span className="font-serif text-lg tracking-[0.28em] uppercase">
               Sanctuary
             </span>
             <span className="mt-1.5 flex items-center gap-1.5 font-mono text-[9px] tracking-[0.18em] uppercase text-mist">
-              <span className="h-1.5 w-1.5 rounded-full bg-sage" aria-hidden="true" />
+              <span
+                className="h-1.5 w-1.5 rounded-full bg-sage animate-pulse"
+                aria-hidden="true"
+              />
               videography by Artur
             </span>
           </span>

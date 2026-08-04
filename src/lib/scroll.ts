@@ -6,11 +6,9 @@ export function setLenis(instance: Lenis | null) {
   lenis = instance;
 }
 
-const HEADER_OFFSET = -88;
-
 export function scrollToId(id: string) {
   if (lenis) {
-    lenis.scrollTo(`#${id}`, { offset: HEADER_OFFSET, duration: 1.1 });
+    lenis.scrollTo(`#${id}`, { duration: 1.1 });
   } else {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   }

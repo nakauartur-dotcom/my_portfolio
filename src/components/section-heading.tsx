@@ -25,8 +25,8 @@ export function SectionHeading({
           </p>
           <h2 className="relative mt-5 font-serif text-4xl leading-[1.08] tracking-tight text-cream md:text-6xl">
             {title}
-            <span className="pointer-events-none absolute -bottom-3 left-0 w-56 text-sage md:w-72" aria-hidden="true">
-              <Squiggle className="h-3.5 w-full" />
+            <span className="pointer-events-none absolute -bottom-2.5 left-0 w-36 text-sage md:w-52" aria-hidden="true">
+              <Squiggle className="h-2.5 w-full" />
             </span>
           </h2>
         </div>

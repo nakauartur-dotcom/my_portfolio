@@ -176,12 +176,12 @@ function FilmFrame({
       type="button"
       onClick={() => onOpen(index)}
       aria-label={`${item.title}, ${item.category}`}
-      className="group relative shrink-0 overflow-hidden bg-ember text-left shadow-[0_30px_80px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out hover:z-30 group-hover:scale-[1.05] hover:shadow-[0_44px_100px_rgba(0,0,0,0.6)]"
+      className="group relative shrink-0 overflow-hidden bg-ember text-left transition-transform duration-500 ease-out hover:z-30 group-hover:scale-[1.05] hover:shadow-[0_44px_100px_rgba(0,0,0,0.6)]"
       style={{ rotate: `${FLOAT[index % FLOAT.length]}deg` }}
     >
       <div
         ref={wrapRef}
-        className="relative h-[58dvh] max-h-[520px] w-[31.8dvh] max-w-[288px] overflow-hidden"
+        className="relative aspect-[9/16] h-[56dvh] max-h-[500px] overflow-hidden"
       >
         <Image
           src={item.poster}
@@ -300,7 +300,7 @@ function FilmStrip({
       </div>
 
       <div ref={trackRef} className="flex h-full items-center">
-        <div className="film-base relative flex h-[76dvh] items-center gap-10 overflow-hidden pl-12 pr-10">
+        <div className="film-base relative flex h-[76dvh] shrink-0 items-center gap-10 overflow-hidden pl-12 pr-10">
           <div className="film-holes absolute left-0 right-0 top-3.5" aria-hidden="true" />
           <div className="film-holes absolute bottom-3.5 left-0 right-0" aria-hidden="true" />
           {items.map((item, i) => (
@@ -309,11 +309,14 @@ function FilmStrip({
         </div>
 
         <div
-          className="film-base relative -ml-3 h-[76dvh] w-[38vw] shrink-0 overflow-hidden"
-          aria-hidden="true"
+          className="film-base relative -ml-3 flex h-[76dvh] w-[38vw] shrink-0 flex-col items-center justify-center gap-7 overflow-hidden px-8"
         >
           <div className="film-holes absolute left-0 right-0 top-3.5" />
           <div className="film-holes absolute bottom-3.5 left-0 right-0" />
+          <StampBadge text={t.work.stamp} className="h-28 w-28 text-sage md:h-32 md:w-32" />
+          <span className="font-hand text-3xl leading-none text-cream md:text-4xl">
+            {t.work.endNote}
+          </span>
         </div>
       </div>
 
@@ -343,15 +346,10 @@ export function Work() {
 
       <FilmStrip items={items} onOpen={setActive} />
 
-      <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-8 md:py-32">
-        <div className="flex flex-wrap items-center justify-between gap-10 border-t border-cream/15 pt-8">
-          <p className="font-hand text-4xl leading-none text-cream md:text-5xl">
-            {t.work.endNote}
-          </p>
-          <div className="flex items-center gap-10">
-            <StampBadge text={t.work.stamp} className="h-24 w-24 text-sage md:h-28 md:w-28" />
-          </div>
-        </div>
+      <div className="mx-auto max-w-[1400px] px-5 py-16 md:px-8 md:py-20">
+        <p className="border-t border-cream/15 pt-6 font-mono text-[10px] uppercase tracking-[0.3em] text-mist/40">
+          {t.work.label} · 35mm
+        </p>
       </div>
 
       <AnimatePresence>
