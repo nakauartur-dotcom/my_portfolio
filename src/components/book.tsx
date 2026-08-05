@@ -39,21 +39,32 @@ export function Book() {
     setErrors((prev) => ({ ...prev, [key]: undefined }));
   };
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const errs = validate(form.name, form.email, form.type, form.date, form.message);
     setErrors(errs);
-    if (Object.keys(errs).length > 0) return;
+    if (Object.keys(errs).length > 0 || status === "sending") return;
 
-    const subject = encodeURIComponent(
-      `Booking request · ${form.type}${form.date ? ` · ${form.date}` : ""}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\nDate: ${form.date || "n/a"}\n\n${form.message}`
-    );
     setStatus("sending");
-    window.location.href = `mailto:hello@sanctuary.film?subject=${subject}&body=${body}`;
-    setTimeout(() => setStatus("done"), 600);
+    try {
+      const res = await fetch("/api/book", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) throw new Error(`send failed: ${res.status}`);
+      setStatus("done");
+      return;
+    } catch {
+      const subject = encodeURIComponent(
+        `Booking request · ${form.type}${form.date ? ` · ${form.date}` : ""}`
+      );
+      const body = encodeURIComponent(
+        `Name: ${form.name}\nEmail: ${form.email}\nDate: ${form.date || "n/a"}\n\n${form.message}`
+      );
+      window.location.href = `mailto:${t.book.email}?subject=${subject}&body=${body}`;
+      setTimeout(() => setStatus("done"), 600);
+    }
   };
 
   const contact = [
@@ -156,6 +167,7 @@ export function Book() {
                     {t.book.form.type}
                   </label>
                   <SelectField
+                    id="type"
                     value={form.type}
                     onChange={(v) => {
                       setForm((f) => ({ ...f, type: v }));
@@ -176,6 +188,7 @@ export function Book() {
                     {t.book.form.date}
                   </label>
                   <DatePicker
+                    id="date"
                     value={form.date}
                     onChange={(v) => {
                       setForm((f) => ({ ...f, date: v }));

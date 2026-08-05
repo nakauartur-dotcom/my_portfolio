@@ -58,31 +58,44 @@ const en = {
       { text: "a memory, not a recording", italic: true, highlight: true },
       { text: "." },
     ] as RichText,
+    p3: [
+      {
+        text: "Based in ",
+      },
+      { text: "Gdańsk", italic: true, highlight: true },
+      {
+        text: ", I keep the kit light so it never gets between me and the moment. Weddings, small films, music videos, quiet corners of the city — I show up alone, set up in minutes and ",
+      },
+      { text: "let the day play out", italic: true },
+      {
+        text: " instead of staging it. What I bring home is the golden-hour light, honest sound and cuts that follow the feeling, not the clock.",
+      },
+    ] as RichText,
     kit: [
       {
         title: "Camera",
         value: "Sony ZV-E10 Mark II",
-        note: "Compact APS-C body made for run-and-gun stories.",
+        note: "26 MP APS-C body, 4K/60 with 10-bit colour and S-Log3 — small enough to forget it's there, capable enough for a cinema look.",
       },
       {
         title: "Lens",
         value: "Tamron 17–70mm f/2.8",
-        note: "One constant-aperture zoom, wide to portrait, on speed.",
+        note: "One constant-aperture zoom that covers wide to portrait. f/2.8 in every focal length means the light stays on your side from morning to dusk.",
       },
       {
         title: "Stabilizer",
         value: "DJI RS4",
-        note: "Gimbal plus a steady tripod base for locked frames.",
+        note: "A gimbal with a 3 kg payload that carries the whole rig, plus a steady tripod base for locked frames and slow, deliberate moves.",
       },
       {
         title: "Light",
         value: "Godox SL60IIBi",
-        note: "Small bi-color fixture, shaped like daylight.",
+        note: "A 60 W bi-color fixture, adjustable from warm tungsten to daylight. Used gently — to shape, not to flatten.",
       },
       {
         title: "Sound",
         value: "Hollyland Lark M2",
-        note: "Tiny wireless mics that keep the voice close.",
+        note: "Tiny wireless microphones with a 300 m range and 48 kHz/24-bit audio. The voice stays close even when the camera stays far.",
       },
     ],
   },
@@ -208,8 +221,8 @@ const en = {
         clear: "Clear date",
       },
       submit: "Send request",
-      sending: "Opening your email app…",
-      success: "Thank you. The message is ready in your email app, just press send.",
+      sending: "Sending your request…",
+      success: "Thank you. Your request has been sent.",
       errors: {
         name: "Please tell me your name.",
         email: "Please give a valid email address.",
@@ -275,31 +288,44 @@ const pl: typeof en = {
       { text: "wspomnienie, nie nagranie", italic: true, highlight: true },
       { text: "." },
     ] as RichText,
+    p3: [
+      {
+        text: "Na co dzień w ",
+      },
+      { text: "Gdańsku", italic: true, highlight: true },
+      {
+        text: ", z lekkim zestawem, który nigdy nie staje między mną a chwilą. Śluby, krótkie filmy, teledyski, ciche zakątki miasta — przyjeżdżam sam, rozstawiam się w kilka minut i ",
+      },
+      { text: "pozwalam dniu płynąć", italic: true },
+      {
+        text: " zamiast go reżyserować. Wracam z golden-hour światłem, uczciwym dźwiękiem i cięciami, które idą za emocją, nie za zegarem.",
+      },
+    ] as RichText,
     kit: [
       {
         title: "Kamera",
         value: "Sony ZV-E10 Mark II",
-        note: "Kompaktowa matryca APS-C stworzona do reportażu.",
+        note: "Matryca APS-C 26 MP, 4K/60 z kolorem 10-bit i S-Log3 — na tyle mała, że zapomina się o jej obecności, na tyle mocna, by dać filmowy look.",
       },
       {
         title: "Obiektyw",
         value: "Tamron 17–70 mm f/2.8",
-        note: "Jedno zmienne ogniskowanie, od szerokich po portrety.",
+        note: "Jedno zmienne ogniskowanie o stałej przysłonie — od szerokich kadrów po portrety. f/2.8 na każdej ogniskowej trzyma światło po Twojej stronie od rana do zmierzchu.",
       },
       {
         title: "Stabilizator",
         value: "DJI RS4",
-        note: "Gimbal oraz statywowa podstawa do sztywnych kadrów.",
+        note: "Gimbal o udźwigu 3 kg, który niesie cały zestaw, plus stabilna podstawa statywowa do sztywnych kadrów i powolnych, przemyślanych ruchów.",
       },
       {
         title: "Światło",
         value: "Godox SL60IIBi",
-        note: "Małe światło bi-color, ustawiane jak światło dzienne.",
+        note: "60-watowe światło bi-color, płynnie od ciepłej żarówki po światło dzienne. Używane delikatnie — po to, by modelować, a nie spłaszczać.",
       },
       {
         title: "Dźwięk",
         value: "Hollyland Lark M2",
-        note: "Malutkie bezprzewodowe mikrofony, które trzymają głos blisko.",
+        note: "Malutkie bezprzewodowe mikrofony o zasięgu 300 m i audio 48 kHz/24-bit. Głos zostaje blisko, nawet gdy kamera stoi daleko.",
       },
     ],
   },
@@ -425,8 +451,8 @@ const pl: typeof en = {
         clear: "Wyczyść datę",
       },
       submit: "Wyślij zapytanie",
-      sending: "Otwieram aplikację pocztową…",
-      success: "Dziękuję. Wiadomość czeka w Twojej aplikacji pocztowej, wystarczy ją wysłać.",
+      sending: "Wysyłanie zgłoszenia…",
+      success: "Dziękuję. Twoje zgłoszenie zostało wysłane.",
       errors: {
         name: "Podaj swoje imię.",
         email: "Podaj poprawny adres e-mail.",
