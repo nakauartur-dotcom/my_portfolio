@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,6 +11,7 @@ import { useLanguage } from "@/components/language-provider";
 import { SectionHeading } from "@/components/section-heading";
 import { StampBadge } from "@/components/doodles";
 import { useSpringy } from "@/components/springy";
+import { startLenis, stopLenis } from "@/lib/scroll";
 import type { WorkItemData } from "@/i18n/translations";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -50,13 +52,40 @@ function Lightbox({
   }, [go, onClose]);
 
   useEffect(() => {
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
+    stopLenis();
     return () => {
+      document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
+      startLenis();
     };
   }, []);
 
-  return (
+  const dragRef = useRef<{ x: number; y: number; id: number } | null>(null);
+
+  const onDragStart = (e: React.PointerEvent) => {
+    const video = e.currentTarget.querySelector("video");
+    if (video && e.target === video) {
+      const r = video.getBoundingClientRect();
+      if (e.clientY > r.bottom - 48) return;
+    }
+    dragRef.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const onDragEnd = (e: React.PointerEvent) => {
+    const drag = dragRef.current;
+    dragRef.current = null;
+    if (!drag || drag.id !== e.pointerId) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      go(dx < 0 ? 1 : -1);
+    }
+  };
+
+  const lightbox = (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -85,6 +114,9 @@ function Lightbox({
 
       <div
         className="flex flex-1 items-center justify-center px-5 md:px-8"
+        style={{ touchAction: "pan-y" }}
+        onPointerDown={onDragStart}
+        onPointerUp={onDragEnd}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-full max-w-5xl">
@@ -133,6 +165,8 @@ function Lightbox({
       </div>
     </motion.div>
   );
+
+  return createPortal(lightbox, document.body);
 }
 
 const FLOAT = [-0.9, 0.7, -0.4, 1.1, -0.7, 0.5, -0.2];

@@ -109,13 +109,16 @@ export function Header() {
     openRef.current = open;
     if (open) {
       stopLenis();
+      document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
     } else {
       startLenis();
+      document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
     }
     return () => {
       startLenis();
+      document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
     };
   }, [open]);
