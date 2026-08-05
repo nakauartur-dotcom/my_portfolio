@@ -1,6 +1,24 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+let smtpIpCache: { ip: string; at: number } | null = null;
+
+async function resolveSmtpHost(host: string): Promise<string> {
+  const ttl = 10 * 60 * 1000;
+  if (smtpIpCache && Date.now() - smtpIpCache.at < ttl) {
+    return smtpIpCache.ip;
+  }
+  try {
+    const { resolve4 } = await import("node:dns/promises");
+    const addresses = await resolve4(host);
+    if (addresses.length) {
+      smtpIpCache = { ip: addresses[0], at: Date.now() };
+      return addresses[0];
+    }
+  } catch {}
+  return smtpIpCache?.ip ?? host;
+}
+
 function isValid(
   body: unknown
 ): body is { name: string; email: string; type: string; date: string; message: string } {
@@ -34,12 +52,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "smtp not configured" }, { status: 503 });
   }
 
+  const smtpIp = await resolveSmtpHost(host);
+
   const transporter = nodemailer.createTransport({
-    host,
+    host: smtpIp,
     port,
     secure: port === 465,
+    servername: host,
     auth: { user, pass },
-  });
+    connectionTimeout: 15000,
+    greetingTimeout: 15000,
+  } as nodemailer.TransportOptions);
 
   try {
     await transporter.sendMail({
