@@ -248,7 +248,6 @@ const en = {
     next: "Next project",
     prev: "Previous project",
     close: "Close",
-    note: "Placeholder clip. Real footage will replace it.",
   },
 };
 
@@ -484,7 +483,6 @@ const pl: typeof en = {
     next: "Następny projekt",
     prev: "Poprzedni projekt",
     close: "Zamknij",
-    note: "Materiał poglądowy. Zastąpi go prawdziwe nagranie.",
   },
 };
 

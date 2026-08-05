@@ -129,9 +129,6 @@ function Lightbox({
               </button>
             </div>
           </div>
-          <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.22em] text-mist/70">
-            {t.lightbox.note}
-          </p>
         </div>
       </div>
     </motion.div>
