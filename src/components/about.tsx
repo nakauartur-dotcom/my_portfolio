@@ -28,26 +28,26 @@ export function About() {
 
       <div className="mt-16 grid grid-cols-1 gap-12 md:mt-20 md:grid-cols-12 md:gap-6">
         <div className="relative md:col-span-5">
-          <Reveal>
-            <p className="max-w-[65ch] text-lg leading-relaxed text-mist md:text-xl">
-              {t.about.p1}
-            </p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="mt-6 max-w-[65ch] text-base leading-relaxed text-mist">
-              {t.about.p2}
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.15}>
-            <p className="mt-9 font-hand text-3xl leading-none text-sage md:text-4xl">
-              {t.about.note}
-            </p>
-          </Reveal>
+          <div className="md:sticky md:top-24">
+            <Reveal>
+              <RichHeading
+                as="p"
+                segments={t.about.p1}
+                className="max-w-[58ch] text-xl leading-relaxed text-mist md:text-2xl md:leading-relaxed"
+              />
+            </Reveal>
+            <Reveal delay={0.1}>
+              <RichHeading
+                as="p"
+                segments={t.about.p2}
+                className="mt-6 max-w-[58ch] text-lg leading-relaxed text-mist md:text-xl"
+              />
+            </Reveal>
+          </div>
         </div>
 
         <div className="md:col-span-7 md:pl-10 lg:pl-16">
-          <EquipmentShowcase label={t.about.kitLabel} kit={t.about.kit} />
+          <EquipmentShowcase kit={t.about.kit} />
         </div>
       </div>
     </section>

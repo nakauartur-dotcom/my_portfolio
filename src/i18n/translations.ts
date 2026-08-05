@@ -1,6 +1,10 @@
 export type Language = "en" | "pl";
 
-export type RichText = { text: string; italic?: boolean }[];
+export type RichText = {
+  text: string;
+  italic?: boolean;
+  highlight?: boolean;
+}[];
 
 export type WorkItemData = {
   title: string;
@@ -33,40 +37,52 @@ const en = {
   },
   about: {
     label: "About",
-    note: "one pair of hands",
     title: [
       { text: "A quiet place for" },
       { text: "moving pictures", italic: true },
       { text: "." },
     ] as RichText,
-    p1: "I'm Artur. I film, direct and edit entire projects myself. One person from the first shot to the final grade, so the story keeps one voice from start to finish.",
-    p2: "Modern equipment, steady hands and a calm approach on set. You get quiet direction, clear communication and footage that feels like a memory, not a recording.",
-    kitLabel: "On the road",
+    p1: [
+      { text: "I'm Artur. I film, direct and edit " },
+      { text: "entire projects myself", italic: true, highlight: true },
+      {
+        text: ". One person from the first shot to the final grade, so the story keeps ",
+      },
+      { text: "one voice", italic: true },
+      { text: " from start to finish." },
+    ] as RichText,
+    p2: [
+      {
+        text: "Modern equipment, steady hands and a calm approach on set. You get quiet direction, clear communication and footage that feels like ",
+      },
+      { text: "a memory, not a recording", italic: true, highlight: true },
+      { text: "." },
+    ] as RichText,
     kit: [
       {
         title: "Camera",
-        value: "Sony FX6 + a7S III",
-        note: "Full-frame cinema body with a pocket-sized backup.",
+        value: "Sony ZV-E10 Mark II",
+        note: "Compact APS-C body made for run-and-gun stories.",
       },
       {
-        title: "Lenses",
-        value: "G Master kit",
-        note: "Prime set for faces, zooms for coverage.",
+        title: "Lens",
+        value: "Tamron 17–70mm f/2.8",
+        note: "One constant-aperture zoom, wide to portrait, on speed.",
       },
       {
-        title: "Stabilization",
-        value: "DJI RS4 Pro",
+        title: "Stabilizer",
+        value: "DJI RS4",
         note: "Gimbal plus a steady tripod base for locked frames.",
       },
       {
         title: "Light",
-        value: "Aputure LED",
-        note: "Small practical fixtures, shaped like daylight.",
+        value: "Godox SL60IIBi",
+        note: "Small bi-color fixture, shaped like daylight.",
       },
       {
         title: "Sound",
-        value: "Zoom F6 + boom",
-        note: "Clean audio recorded separately, synced in post.",
+        value: "Hollyland Lark M2",
+        note: "Tiny wireless mics that keep the voice close.",
       },
     ],
   },
@@ -238,40 +254,52 @@ const pl: typeof en = {
   },
   about: {
     label: "O mnie",
-    note: "jedna para rąk",
     title: [
       { text: "Ciche miejsce dla" },
       { text: "ruchomych obrazów", italic: true },
       { text: "." },
     ] as RichText,
-    p1: "Jestem Artur. Sam filmuję, reżyseruję i montuję całe projekty. Jedna osoba od pierwszego ujęcia po końcową korektę, więc historia ma jeden głos od początku do końca.",
-    p2: "Nowoczesny sprzęt, pewna ręka i spokojne prowadzenie na planie. Dostajesz ciszę w reżyserii, jasną komunikację i materiał, który czuje się jak wspomnienie, nie nagranie.",
-    kitLabel: "Sprzęt w trasie",
+    p1: [
+      { text: "Jestem Artur. Sam filmuję, reżyseruję i montuję " },
+      { text: "całe projekty", italic: true, highlight: true },
+      {
+        text: ". Jedna osoba od pierwszego ujęcia po końcową korektę, więc historia ma ",
+      },
+      { text: "jeden głos", italic: true },
+      { text: " od początku do końca." },
+    ] as RichText,
+    p2: [
+      {
+        text: "Nowoczesny sprzęt, pewna ręka i spokojne prowadzenie na planie. Dostajesz ciszę w reżyserii, jasną komunikację i materiał, który czuje się jak ",
+      },
+      { text: "wspomnienie, nie nagranie", italic: true, highlight: true },
+      { text: "." },
+    ] as RichText,
     kit: [
       {
         title: "Kamera",
-        value: "Sony FX6 + a7S III",
-        note: "Kino pełnoklatkowe z kompaktowym zapasem.",
+        value: "Sony ZV-E10 Mark II",
+        note: "Kompaktowa matryca APS-C stworzona do reportażu.",
       },
       {
-        title: "Obiektywy",
-        value: "Seria G Master",
-        note: "Stałe do twarzy, zoomy do szerokich planów.",
+        title: "Obiektyw",
+        value: "Tamron 17–70 mm f/2.8",
+        note: "Jedno zmienne ogniskowanie, od szerokich po portrety.",
       },
       {
-        title: "Stabilizacja",
-        value: "DJI RS4 Pro",
+        title: "Stabilizator",
+        value: "DJI RS4",
         note: "Gimbal oraz statywowa podstawa do sztywnych kadrów.",
       },
       {
         title: "Światło",
-        value: "Aputure LED",
-        note: "Małe praktyczne światła, ustawiane jak światło dzienne.",
+        value: "Godox SL60IIBi",
+        note: "Małe światło bi-color, ustawiane jak światło dzienne.",
       },
       {
         title: "Dźwięk",
-        value: "Zoom F6 + boom",
-        note: "Czyste audio nagrywane osobno, synchronizowane w postprodukcji.",
+        value: "Hollyland Lark M2",
+        note: "Malutkie bezprzewodowe mikrofony, które trzymają głos blisko.",
       },
     ],
   },

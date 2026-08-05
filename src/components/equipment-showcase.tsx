@@ -11,7 +11,6 @@ import {
 } from "@phosphor-icons/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Squiggle } from "@/components/doodles";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,10 +34,8 @@ function RoughRing({ className }: { className?: string }) {
 }
 
 export function EquipmentShowcase({
-  label,
   kit,
 }: {
-  label: string;
   kit: { title: string; value: string; note: string }[];
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -62,7 +59,7 @@ export function EquipmentShowcase({
       scrollTrigger: {
         trigger: root,
         start: "top top",
-        end: "+=" + rows.length * 45 + "%",
+        end: "+=" + rows.length * 30 + "%",
         pin: true,
         scrub: true,
       },
@@ -76,7 +73,8 @@ export function EquipmentShowcase({
     rows.forEach((row, i) => {
       if (i === 0) return;
       const prev = rows[i - 1];
-      tl.set(row, { autoAlpha: 1 }, 0.5 * i)
+      const pos = 0.5 * i;
+      tl.set(row, { autoAlpha: 1 }, pos)
         .set(prev, { autoAlpha: 0.3 }, "<")
         .to(slides[i], { autoAlpha: 1, duration: 0.2 }, "<")
         .to(slides[i - 1], { autoAlpha: 0, duration: 0.2 }, "<");
@@ -100,24 +98,18 @@ export function EquipmentShowcase({
 
   return (
     <div ref={rootRef} className="relative">
-      <div className="flex min-h-[100dvh] items-center">
+      <div className="flex min-h-[70dvh] items-center">
         <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
           <div className="relative pl-6 md:pl-8">
             <span
               className="eq-fill absolute left-0 top-3 bottom-3 w-0.5 origin-top bg-sage"
               aria-hidden="true"
             />
-            <p className="font-hand text-2xl leading-none text-sage md:text-3xl">
-              {label}
-            </p>
-            <span className="mt-3 block" aria-hidden="true">
-              <Squiggle className="h-2 w-40 text-sage/40" />
-            </span>
-            <ul className="mt-8 flex flex-col">
+            <ul className="mt-4 flex flex-col">
               {kit.map((item, i) => (
                 <li
                   key={item.title}
-                  className="eq-row border-t border-cream/10 py-5 first:border-t-0 md:py-6"
+                  className="eq-row border-t border-cream/10 py-5 transition-colors duration-300 hover:bg-cream/5 first:border-t-0 md:py-6"
                 >
                   <div className="flex items-baseline gap-4 md:gap-5">
                     <span className="font-mono text-[11px] tracking-[0.2em] text-sage">

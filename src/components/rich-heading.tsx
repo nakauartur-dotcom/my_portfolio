@@ -8,7 +8,7 @@ export function RichHeading({
 }: {
   segments: RichText;
   className?: string;
-  as?: "h1" | "h2" | "h3" | "span";
+  as?: "h1" | "h2" | "h3" | "p" | "span";
 }) {
   const Tag = as;
   return (
@@ -17,13 +17,14 @@ export function RichHeading({
         const next = segments[i + 1];
         const needsSpace =
           next && !/^\s/.test(next.text) && !/\s$/.test(s.text);
+        const content = s.highlight ? (
+          <span className="text-sage">{s.text}</span>
+        ) : (
+          s.text
+        );
         return (
           <Fragment key={i}>
-            {s.italic ? (
-              <em className="italic">{s.text}</em>
-            ) : (
-              <span>{s.text}</span>
-            )}
+            {s.italic ? <em className="italic">{content}</em> : content}
             {needsSpace ? (s.italic ? "\u00A0" : " ") : null}
           </Fragment>
         );
