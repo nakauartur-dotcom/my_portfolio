@@ -11,7 +11,7 @@ import { useLanguage } from "@/components/language-provider";
 import { SectionHeading } from "@/components/section-heading";
 import { StampBadge } from "@/components/doodles";
 import { useSpringy } from "@/components/springy";
-import { startLenis, stopLenis } from "@/lib/scroll";
+import { scrollToY, startLenis, stopLenis } from "@/lib/scroll";
 import type { WorkItemData } from "@/i18n/translations";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -264,6 +264,61 @@ function FilmStrip({
   const trackRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
+  const stRef = useRef<ScrollTrigger | null>(null);
+  const idxRef = useRef(0);
+  const dragRef = useRef<{ x: number; y: number; id: number } | null>(null);
+  const suppressUntilRef = useRef(0);
+  const lastWheelRef = useRef(0);
+
+  const goToIndex = useCallback(
+    (i: number) => {
+      const st = stRef.current;
+      if (!st) return;
+      const clamped = Math.max(0, Math.min(items.length - 1, i));
+      const p = items.length > 1 ? clamped / (items.length - 1) : 0;
+      scrollToY(st.start + p * (st.end - st.start));
+    },
+    [items.length]
+  );
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) < 30 || Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.2)
+        return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now - lastWheelRef.current < 800) return;
+      lastWheelRef.current = now;
+      goToIndex(idxRef.current + (e.deltaX > 0 ? 1 : -1));
+    };
+    root.addEventListener("wheel", onWheel, { passive: false });
+    return () => root.removeEventListener("wheel", onWheel);
+  }, [goToIndex]);
+
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    dragRef.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+  };
+
+  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    dragRef.current = null;
+    if (!drag || drag.id !== e.pointerId) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      suppressUntilRef.current = performance.now() + 500;
+      goToIndex(idxRef.current + (dx < 0 ? 1 : -1));
+    }
+  };
+
+  const onClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (performance.now() < suppressUntilRef.current) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -277,12 +332,14 @@ function FilmStrip({
     mm.add("(prefers-reduced-motion: reduce)", () => {
       root.style.overflow = "auto";
       root.style.height = "auto";
+      root.style.touchAction = "";
       gsap.set(track, { clearProps: "all", position: "static" });
     });
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       root.style.overflow = "hidden";
       root.style.height = "100dvh";
+      root.style.touchAction = "pan-y";
 
       gsap.set(barRef.current, { scaleX: 0 });
 
@@ -299,11 +356,12 @@ function FilmStrip({
         animation: tween,
         onUpdate: (self) => {
           if (barRef.current) gsap.set(barRef.current, { scaleX: self.progress });
+          const i = Math.min(
+            items.length - 1,
+            Math.max(0, Math.round(self.progress * (items.length - 1)))
+          );
+          idxRef.current = i;
           if (counterRef.current) {
-            const i = Math.min(
-              items.length - 1,
-              Math.max(0, Math.round(self.progress * (items.length - 1)))
-            );
             counterRef.current.textContent = `${String(i + 1).padStart(2, "0")} / ${String(
               items.length
             ).padStart(2, "0")}`;
@@ -311,14 +369,28 @@ function FilmStrip({
         },
       });
 
-      return () => st.kill();
+      stRef.current = st;
+
+      return () => {
+        st.kill();
+        stRef.current = null;
+      };
     });
 
     return () => mm.revert();
   }, [items]);
 
   return (
-    <div ref={rootRef} className="relative flex h-[100dvh] items-center overflow-hidden">
+    <div
+      ref={rootRef}
+      className="relative flex h-[100dvh] select-none items-center overflow-hidden"
+      onPointerDown={onPointerDown}
+      onPointerUp={onPointerUp}
+      onPointerCancel={() => {
+        dragRef.current = null;
+      }}
+      onClickCapture={onClickCapture}
+    >
       <div className="pointer-events-none absolute left-5 top-5 z-20 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-mist/70 md:left-8">
         <span ref={counterRef}>01 / {String(items.length).padStart(2, "0")}</span>
         <span className="h-px w-6 bg-mist/40" aria-hidden="true" />

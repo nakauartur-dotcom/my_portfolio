@@ -29,3 +29,14 @@ export function stopLenis() {
 export function startLenis() {
   lenis?.start();
 }
+
+export function scrollToY(value: number, duration = 0.8) {
+  if (lenis) {
+    lenis.scrollTo(value, {
+      duration,
+      easing: (t: number) => 1 - Math.pow(1 - t, 3),
+    });
+  } else {
+    window.scrollTo({ top: value, behavior: "smooth" });
+  }
+}
