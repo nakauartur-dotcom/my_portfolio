@@ -236,7 +236,6 @@ export function Book() {
                 >
                   {status === "sending" ? t.book.form.sending : t.book.form.submit}
                 </button>
-                <p className="mt-4 text-sm text-mist">{t.book.form.note}</p>
                 {status === "done" && (
                   <p className="mt-4 text-sm text-sage" role="status">
                     {t.book.form.success}

@@ -16,6 +16,7 @@ type CalendarText = {
 };
 
 type Props = {
+  id?: string;
   value: string;
   onChange: (value: string) => void;
   lang: Language;
@@ -30,7 +31,7 @@ function toIso(date: Date) {
   ).padStart(2, "0")}`;
 }
 
-export function DatePicker({ value, onChange, lang, text, placeholder, error }: Props) {
+export function DatePicker({ id, value, onChange, lang, text, placeholder, error }: Props) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const today = new Date();
@@ -93,6 +94,7 @@ export function DatePicker({ value, onChange, lang, text, placeholder, error }: 
     <div ref={rootRef} className="relative">
       <button
         type="button"
+        id={id}
         onClick={toggle}
         className={`flex w-full items-center justify-between gap-3 border-b bg-transparent py-3 transition-colors focus:outline-none ${
           error ? "border-sage" : "border-cream/15 focus:border-sage"

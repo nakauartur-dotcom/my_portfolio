@@ -4,3 +4,5 @@ photo and video/
 *.mp4
 .env
 .env*.local
+media-originals/
+.superpowers/

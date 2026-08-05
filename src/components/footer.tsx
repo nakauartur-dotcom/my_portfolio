@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowUp, At, InstagramLogo, MapPin } from "@phosphor-icons/react";
 import { useLanguage } from "@/components/language-provider";
 import { Squiggle } from "@/components/doodles";
@@ -14,6 +16,37 @@ const NAV_LINKS = [
 export function Footer() {
   const { t, lang } = useLanguage();
   const year = new Date().getFullYear();
+  const footerRef = useRef<HTMLElement>(null);
+  const rangeRef = useRef({ start: 0, end: 1 });
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+
+  useEffect(() => {
+    const el = footerRef.current;
+    if (!el) return;
+    const compute = () => {
+      const start = Math.max(0, el.offsetTop - window.innerHeight);
+      const end = Math.max(
+        start,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      rangeRef.current = { start, end };
+    };
+    compute();
+    window.addEventListener("resize", compute);
+    window.addEventListener("load", compute);
+    return () => {
+      window.removeEventListener("resize", compute);
+      window.removeEventListener("load", compute);
+    };
+  }, []);
+
+  const opacity = useTransform(scrollY, (y) => {
+    if (reduce) return 1;
+    const { start, end } = rangeRef.current;
+    if (end <= start) return 1;
+    return Math.min(1, Math.max(0, (y - start) / (end - start)));
+  });
 
   const anchor = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
@@ -21,7 +54,11 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-cream/10">
+    <motion.footer
+      ref={footerRef}
+      style={{ opacity }}
+      className="sticky bottom-0 z-0 border-t border-cream/10"
+    >
       <div className="mx-auto max-w-[1400px] px-5 pt-16 pb-10 md:px-8">
         <Squiggle className="h-4 w-44 text-sage/60" />
 
@@ -32,7 +69,7 @@ export function Footer() {
                 Sanctuary
               </span>
               <span className="mt-2 font-mono text-[10px] tracking-[0.18em] uppercase text-mist">
-                videography by Artur
+                {t.header.tagline}
               </span>
             </div>
             <p className="mt-4 max-w-[38ch] text-sm leading-relaxed text-mist">
@@ -109,6 +146,6 @@ export function Footer() {
           </button>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 }

@@ -17,12 +17,18 @@ export type WorkItemData = {
 };
 
 const en = {
+  seo: {
+    title: "Sanctuary · Videography by Artur",
+    description:
+      "Sanctuary videography by Artur. Gdańsk-based videographer. A sanctuary for your memories: films, directs and edits stories for those who want to keep the feeling.",
+  },
   nav: {
     about: "About",
     work: "Work",
     book: "Book",
   },
   header: {
+    tagline: "videography by Artur",
     cta: "Book a session",
   },
   hero: {
@@ -105,6 +111,7 @@ const en = {
     sub: "A selection of films shot and edited end to end by one pair of hands. Press play, then come back for more.",
     endNote: "…and that's a wrap.",
     stamp: "SLOW FRAMES · QUIET CUTS · WARM GRADE ·",
+    reels: "35mm reels",
     items: [
       {
         title: "Quiet bakery",
@@ -230,7 +237,6 @@ const en = {
         date: "That date does not look right.",
         message: "A few words about the project help me reply faster.",
       },
-      note: "This opens your email app with everything filled in.",
     },
   },
   footer: {
@@ -247,12 +253,18 @@ const en = {
 };
 
 const pl: typeof en = {
+  seo: {
+    title: "Sanctuary · Wideografia Artura",
+    description:
+      "Sanctuary — wideografia Artura. Wideograf z Gdańska. Sanktuarium wspomnień: filmuje, reżyseruje i montuje historie dla tych, którzy chcą zatrzymać uczucie.",
+  },
   nav: {
     about: "O mnie",
     work: "Realizacje",
     book: "Rezerwacja",
   },
   header: {
+    tagline: "wideografia Artura",
     cta: "Zarezerwuj sesję",
   },
   hero: {
@@ -335,6 +347,7 @@ const pl: typeof en = {
     sub: "Wybór filmów nakręconych i zmontowanych od początku do końca przez jedną parę rąk. Wciśnij play, a potem wróć po więcej.",
     endNote: "…i to by było na tyle.",
     stamp: "SPOKOJNE KADRY · CICHE CIĘCIA · CIEPŁY GRADE ·",
+    reels: "klisze 35mm",
     items: [
       {
         title: "Cicha piekarnia",
@@ -460,7 +473,6 @@ const pl: typeof en = {
         date: "Ta data wygląda niepoprawnie.",
         message: "Kilka słów o projekcie pomoże mi szybciej odpowiedzieć.",
       },
-      note: "To otworzy Twoją aplikację pocztową z wypełnioną wiadomością.",
     },
   },
   footer: {

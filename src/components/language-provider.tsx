@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useSyncExternalStore,
-  type ReactNode,
-} from "react";
+import { createContext, useCallback, useContext, type ReactNode } from "react";
 import { translations, type Language } from "@/i18n/translations";
 
 type LanguageContextValue = {
@@ -18,58 +11,16 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-const STORAGE_KEY = "sanctuary-lang";
-
-let cached: Language = "en";
-let initialized = false;
-const listeners = new Set<() => void>();
-
-function getSnapshot(): Language {
-  if (!initialized) {
-    initialized = true;
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved === "en" || saved === "pl") {
-        cached = saved;
-      }
-    } catch {
-      // storage unavailable, keep default
-    }
-  }
-  return cached;
-}
-
-function subscribe(callback: () => void) {
-  listeners.add(callback);
-  return () => {
-    listeners.delete(callback);
-  };
-}
-
-function applyLang(lang: Language) {
-  cached = lang;
-  document.documentElement.lang = lang;
-  try {
-    localStorage.setItem(STORAGE_KEY, lang);
-  } catch {
-    // storage unavailable, keep in memory
-  }
-  listeners.forEach((cb) => cb());
-}
-
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const lang: Language = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    () => "en" as Language
-  );
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
-
+export function LanguageProvider({
+  lang,
+  children,
+}: {
+  lang: Language;
+  children: ReactNode;
+}) {
   const setLang = useCallback((next: Language) => {
-    applyLang(next);
+    document.cookie = `lang=${next}; path=/; max-age=31536000; samesite=lax`;
+    document.documentElement.lang = next;
   }, []);
 
   return (

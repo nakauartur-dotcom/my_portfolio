@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
+import Link from "next/link";
 import {
   UserFocus,
   CalendarBlank,
@@ -33,20 +34,17 @@ const NAV_ICONS: Record<(typeof NAV_ITEMS)[number]["key"], typeof UserFocus> = {
 function LangSwitcher({ compact = false }: { compact?: boolean }) {
   const { lang, setLang } = useLanguage();
 
-  const button = (code: Language, label: string) => (
-    <button
-      type="button"
+  const link = (code: Language, label: string) => (
+    <Link
+      href={`/${code}`}
       onClick={() => setLang(code)}
       className={`font-mono text-[11px] tracking-[0.22em] uppercase transition-colors ${
-        lang === code
-          ? "text-sage"
-          : "text-mist hover:text-cream"
+        lang === code ? "text-sage" : "text-mist hover:text-cream"
       } ${compact ? "px-1 py-2" : "px-2 py-2"}`}
-      aria-pressed={lang === code}
-      aria-label={code === "en" ? "English" : "Polski"}
+      aria-current={lang === code ? "true" : undefined}
     >
       {label}
-    </button>
+    </Link>
   );
 
   return (
@@ -55,21 +53,26 @@ function LangSwitcher({ compact = false }: { compact?: boolean }) {
       role="group"
       aria-label="Language"
     >
-      {button("en", "EN")}
-      <span className="h-3.5 w-px bg-cream/15" aria-hidden="true" />
-      {button("pl", "PL")}
+      {link("en", "EN")}
+      {!compact && <span className="h-3.5 w-px bg-cream/15" aria-hidden="true" />}
+      {link("pl", "PL")}
     </div>
   );
 }
 
 export function Header() {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
   const reduce = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const openRef = useRef(false);
   const ctaRef = useSpringy<HTMLAnchorElement>(1.08);
+  const menuOverlayRef = useRef<HTMLDivElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const linksRef = useRef<HTMLElement>(null);
+  const tlRef = useRef<gsap.core.Timeline | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -117,19 +120,78 @@ export function Header() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  useLayoutEffect(() => {
+    const overlay = menuOverlayRef.current;
+    const backdrop = backdropRef.current;
+    const panel = panelRef.current;
+    const linksEl = linksRef.current;
+    if (!overlay || !backdrop || !panel || !linksEl) return;
+
+    const d = reduce ? 0 : 0.3;
+    const tl = gsap.timeline({ paused: true });
+    tl.to(backdrop, { autoAlpha: 1, duration: d, ease: "power2.out" }, 0);
+    tl.fromTo(
+      panel,
+      { autoAlpha: 0, yPercent: -10, scale: 0.6 },
+      {
+        autoAlpha: 1,
+        yPercent: 0,
+        scale: 1,
+        duration: d,
+        ease: "back.out(2)",
+        transformOrigin: "top right",
+      },
+      0.1
+    );
+    tl.from(
+      gsap.utils.toArray<HTMLElement>("a", linksEl),
+      {
+        opacity: 0,
+        y: 6,
+        duration: d,
+        ease: "power2.out",
+        stagger: reduce ? 0 : 0.05,
+      },
+      0.22
+    );
+    tlRef.current = tl;
+    return () => {
+      tl.kill();
+      tlRef.current = null;
+    };
+  }, [reduce]);
+
+  useEffect(() => {
+    const tl = tlRef.current;
+    if (!tl) return;
+    if (open) tl.timeScale(1).play();
+    else tl.timeScale(1).reverse();
+  }, [open]);
+
   const anchor = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
     setOpen(false);
+    startLenis();
     scrollToId(id);
   };
 
   return (
-    <header
-      ref={headerRef}
-      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-        scrolled ? "bg-night/85 backdrop-blur-md border-b border-cream/10" : "bg-transparent"
-      }`}
-    >
+    <>
+      <header
+        ref={headerRef}
+        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
+          scrolled ? "bg-night/85 backdrop-blur-md border-b border-cream/10" : "bg-transparent"
+        }`}
+      >
       <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 md:h-[72px] md:px-8">
         <a
           href="#top"
@@ -145,7 +207,7 @@ export function Header() {
                 className="h-1.5 w-1.5 rounded-full bg-sage animate-pulse"
                 aria-hidden="true"
               />
-              videography by Artur
+              {t.header.tagline}
             </span>
           </span>
         </a>
@@ -223,45 +285,51 @@ export function Header() {
           </button>
         </div>
       </div>
+      </header>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 top-16 z-30 flex flex-col bg-night px-5 pt-10 md:hidden"
-          >
-            <nav className="flex flex-col gap-6" aria-label="Mobile">
-              {NAV_ITEMS.map((item) => {
-                const Icon = NAV_ICONS[item.key];
-                return (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    onClick={(e) => anchor(e, item.id)}
-                    className="flex items-center gap-4 font-serif text-4xl text-cream transition-colors hover:text-sage"
-                  >
-                    <Icon size={22} className="text-sage" />
+      <div
+        ref={menuOverlayRef}
+        aria-hidden={!open}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation menu"
+        className={`fixed inset-0 z-30 md:hidden ${
+          open ? "" : "pointer-events-none"
+        }`}
+      >
+        <div
+          ref={backdropRef}
+          onClick={() => setOpen(false)}
+          className="absolute inset-0 bg-night/85 opacity-0 backdrop-blur-sm"
+        />
+        <div
+          ref={panelRef}
+          className="absolute right-4 top-[68px] w-[min(90vw,360px)] border border-cream/15 bg-ember opacity-0 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.65)]"
+        >
+          <nav ref={linksRef} className="flex flex-col" aria-label="Mobile">
+            {NAV_ITEMS.map((item, i) => {
+              const Icon = NAV_ICONS[item.key];
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  tabIndex={open ? 0 : -1}
+                  onClick={(e) => anchor(e, item.id)}
+                  className="flex items-center justify-between gap-4 border-b border-cream/10 px-6 py-5 font-serif text-3xl text-cream transition-colors hover:text-sage last:border-b-0"
+                >
+                  <span className="flex items-center gap-4">
+                    <Icon size={20} className="text-sage" />
                     {t.nav[item.key]}
-                  </a>
-                );
-              })}
-            </nav>
-            <a
-              href="#book"
-              onClick={(e) => anchor(e, "book")}
-              className="mt-10 inline-flex w-fit bg-sage px-6 py-3.5 text-base font-medium text-night"
-            >
-              {t.header.cta}
-            </a>
-            <p className="mt-auto pb-8 font-hand text-3xl leading-none text-sage">
-              {lang === "en" ? "keep this feeling" : "zachowaj to uczucie"}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+                  </span>
+                  <span className="font-mono text-[11px] tracking-[0.2em] text-mist">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </a>
+              );
+            })}
+          </nav>
+        </div>
+      </div>
+    </>
   );
 }

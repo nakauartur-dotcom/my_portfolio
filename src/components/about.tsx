@@ -12,7 +12,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pt-24 md:px-8 md:pt-36"
+      className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pt-6 md:px-8 md:pt-36"
     >
       <SectionHeading
         index="01"
@@ -40,6 +40,13 @@ export function About() {
               <RichHeading
                 as="p"
                 segments={t.about.p2}
+                className="mt-6 max-w-[58ch] text-lg leading-relaxed text-mist md:text-xl"
+              />
+            </Reveal>
+            <Reveal delay={0.2}>
+              <RichHeading
+                as="p"
+                segments={t.about.p3}
                 className="mt-6 max-w-[58ch] text-lg leading-relaxed text-mist md:text-xl"
               />
             </Reveal>

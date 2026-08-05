@@ -6,6 +6,7 @@ import { CaretDown, Check } from "@phosphor-icons/react";
 import { springySlide, springySlideOut } from "@/components/springy";
 
 type Props = {
+  id?: string;
   value: string;
   onChange: (value: string) => void;
   options: string[];
@@ -13,7 +14,7 @@ type Props = {
   error?: boolean;
 };
 
-export function SelectField({ value, onChange, options, placeholder, error }: Props) {
+export function SelectField({ id, value, onChange, options, placeholder, error }: Props) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -37,6 +38,7 @@ export function SelectField({ value, onChange, options, placeholder, error }: Pr
     <div ref={rootRef} className="relative">
       <button
         type="button"
+        id={id}
         onClick={() => setOpen((v) => !v)}
         className={`flex w-full items-center justify-between gap-3 border-b bg-transparent py-3 transition-colors focus:outline-none ${
           error ? "border-sage" : "border-cream/15 focus:border-sage"

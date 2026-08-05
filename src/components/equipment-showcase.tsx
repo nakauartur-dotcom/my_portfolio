@@ -2,36 +2,19 @@
 
 import { useLayoutEffect, useRef } from "react";
 import { useReducedMotion } from "motion/react";
-import {
-  Aperture,
-  FrameCorners,
-  Lightning,
-  Microphone,
-  VideoCamera,
-} from "@phosphor-icons/react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const KIT_ICONS = [VideoCamera, Aperture, FrameCorners, Lightning, Microphone];
-
-function RoughRing({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" className={className}>
-      <path
-        d="M28 6.5C15.6 6.5 5.4 15.2 5.4 26.2 5.4 38 15.6 49 28 49c12.4 0 22.6-11 22.6-22.8C50.6 15.2 40.4 6.5 28 6.5Z"
-        strokeWidth="3"
-      />
-      <path
-        d="M28 10.5c-10.6 0-19.4 7.6-19.4 16.9C8.6 37.4 17.4 45 28 45s19.4-7.6 19.4-17.6C47.4 18.1 38.6 10.5 28 10.5Z"
-        strokeWidth="2"
-        opacity="0.45"
-        transform="translate(1.2 1.2)"
-      />
-    </svg>
-  );
-}
+const KIT_ART = [
+  "/media/icons/camera.webp",
+  "/media/icons/lens.webp",
+  "/media/icons/gimbal.webp",
+  "/media/icons/light.webp",
+  "/media/icons/mic.webp",
+];
 
 export function EquipmentShowcase({
   kit,
@@ -50,54 +33,94 @@ export function EquipmentShowcase({
     const fill = root.querySelector<HTMLElement>(".eq-fill");
     if (!rows.length) return;
 
+    let centers: number[] = [];
+    const measure = () => {
+      centers = rows.map(
+        (r) =>
+          r.getBoundingClientRect().top + window.scrollY + r.offsetHeight / 2
+      );
+      slides.forEach((s, i) => {
+        const top = rows[i].offsetTop + rows[i].offsetHeight / 2;
+        gsap.set(s, { top, yPercent: -50 });
+      });
+    };
+
     if (reduce) {
-      gsap.set(slides[0], { autoAlpha: 1 });
+      measure();
+      gsap.set(slides, { autoAlpha: 0 });
+      if (slides[0]) gsap.set(slides[0], { autoAlpha: 1 });
+      gsap.set(fill, { scaleY: 1 });
       return;
     }
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: root,
-        start: "top top",
-        end: "+=" + rows.length * 30 + "%",
-        pin: true,
-        scrub: true,
-      },
-    });
-
+    gsap.set(rows, { autoAlpha: 0.3 });
+    gsap.set(slides, { autoAlpha: 0 });
     gsap.set(fill, { scaleY: 1 / rows.length, transformOrigin: "top left" });
-    gsap.set(rows[0], { autoAlpha: 1 });
-    gsap.set(rows.slice(1), { autoAlpha: 0.3 });
-    gsap.set(slides[0], { autoAlpha: 1 });
 
-    rows.forEach((row, i) => {
-      if (i === 0) return;
-      const prev = rows[i - 1];
-      const pos = 0.5 * i;
-      tl.set(row, { autoAlpha: 1 }, pos)
-        .set(prev, { autoAlpha: 0.3 }, "<")
-        .to(slides[i], { autoAlpha: 1, duration: 0.2 }, "<")
-        .to(slides[i - 1], { autoAlpha: 0, duration: 0.2 }, "<");
+    let active = -1;
+    const activate = (i: number) => {
+      if (i === active) return;
+      if (active >= 0) {
+        gsap.to(rows[active], { autoAlpha: 0.3, duration: 0.25, overwrite: true });
+        if (slides[active])
+          gsap.to(slides[active], { autoAlpha: 0, duration: 0.25, overwrite: true });
+      }
+      gsap.to(rows[i], { autoAlpha: 1, duration: 0.25, overwrite: true });
+      if (slides[i])
+        gsap.to(slides[i], { autoAlpha: 1, duration: 0.25, overwrite: true });
+      active = i;
+    };
+
+    const st = ScrollTrigger.create({
+      trigger: root,
+      start: "top 55%",
+      end: "bottom 55%",
+      onRefresh: measure,
+      onUpdate: (self) => {
+        const focus = window.scrollY + window.innerHeight * 0.55;
+        let best = 0;
+        let bestD = Infinity;
+        centers.forEach((c, i) => {
+          const d = Math.abs(c - focus);
+          if (d < bestD) {
+            bestD = d;
+            best = i;
+          }
+        });
+        activate(best);
+        gsap.set(fill, {
+          scaleY: 1 / rows.length + self.progress * (1 - 1 / rows.length),
+        });
+      },
     });
 
-    tl.to(
-      fill,
-      {
-        scaleY: 1,
-        transformOrigin: "top left",
-        ease: "none",
-        duration: tl.duration(),
-      },
-      0
-    );
+    measure();
 
     return () => {
-      tl.kill();
+      st.kill();
+      gsap.killTweensOf([rows, slides]);
     };
   }, [reduce]);
 
   return (
     <div ref={rootRef} className="relative">
+      <svg
+        width="0"
+        height="0"
+        className="absolute"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <filter id="eq-tint-sage" colorInterpolationFilters="sRGB">
+            <feColorMatrix
+              type="matrix"
+              values="0 0 0 0 0.651 0 0 0 0 0.733 0 0 0 0 0.596 0 0 0 1 0"
+            />
+          </filter>
+        </defs>
+      </svg>
+
       <div className="flex min-h-[70dvh] items-center">
         <div className="grid w-full gap-10 md:grid-cols-2 md:gap-12">
           <div className="relative pl-6 md:pl-8">
@@ -111,44 +134,60 @@ export function EquipmentShowcase({
                   key={item.title}
                   className="eq-row border-t border-cream/10 py-5 transition-colors duration-300 hover:bg-cream/5 first:border-t-0 md:py-6"
                 >
-                  <div className="flex items-baseline gap-4 md:gap-5">
-                    <span className="font-mono text-[11px] tracking-[0.2em] text-sage">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="font-serif text-2xl leading-tight text-cream md:text-4xl">
-                        {item.title}
-                      </p>
-                      <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.22em] text-mist md:mt-2">
-                        {item.value}
-                      </p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-mist md:text-base">
-                        {item.note}
-                      </p>
+                  <div className="flex items-center gap-4 md:gap-5">
+                    <div className="flex min-w-0 flex-1 items-baseline gap-4 md:gap-5">
+                      <span className="font-mono text-[11px] tracking-[0.2em] text-sage">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-serif text-2xl leading-tight text-cream md:text-4xl">
+                          {item.title}
+                        </p>
+                        <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.22em] text-mist md:mt-2">
+                          {item.value}
+                        </p>
+                        <p className="mt-1.5 text-sm leading-relaxed text-mist md:text-base">
+                          {item.note}
+                        </p>
+                      </div>
                     </div>
+                    <span className="relative h-14 w-14 shrink-0 md:hidden">
+                      <Image
+                        src={KIT_ART[i % KIT_ART.length]}
+                        alt=""
+                        fill
+                        unoptimized
+                        sizes="56px"
+                        style={{ filter: "url(#eq-tint-sage)" }}
+                        className="object-contain"
+                      />
+                    </span>
                   </div>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="relative hidden min-h-[60dvh] md:block" aria-hidden="true">
+          <div className="relative hidden md:block" aria-hidden="true">
             {kit.map((item, i) => {
-              const Icon = KIT_ICONS[i % KIT_ICONS.length];
+              const art = KIT_ART[i % KIT_ART.length];
               return (
                 <div
                   key={item.title}
-                  className="eq-slide absolute inset-0 flex items-center justify-center opacity-0"
+                  className="eq-slide absolute inset-x-0 flex justify-center opacity-0"
+                  style={{ top: `${((i + 0.5) / kit.length) * 100}%` }}
                 >
-                  <div className="relative flex flex-col items-center gap-8 text-sage">
-                    <span className="relative flex h-44 w-44 items-center justify-center">
-                      <RoughRing className="absolute inset-0 h-full w-full" />
-                      <Icon size={72} weight="regular" className="relative" />
-                    </span>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-mist">
-                      {item.title}
-                    </span>
-                  </div>
+                  <span className="relative block h-40 w-40">
+                    <Image
+                      src={art}
+                      alt=""
+                      fill
+                      unoptimized
+                      sizes="160px"
+                      style={{ filter: "url(#eq-tint-sage)" }}
+                      className="object-contain"
+                    />
+                  </span>
                 </div>
               );
             })}

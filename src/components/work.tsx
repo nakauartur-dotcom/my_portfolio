@@ -291,7 +291,7 @@ function FilmStrip({
       <div className="pointer-events-none absolute left-5 top-5 z-20 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-mist/70 md:left-8">
         <span ref={counterRef}>01 / {String(items.length).padStart(2, "0")}</span>
         <span className="h-px w-6 bg-mist/40" aria-hidden="true" />
-        <span>35mm reels</span>
+        <span>{t.work.reels}</span>
       </div>
 
       <div className="pointer-events-none absolute right-6 top-5 z-20 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-mist/70 md:right-10">
