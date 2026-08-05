@@ -2,3 +2,5 @@
 node_modules/
 photo and video/
 *.mp4
+.env
+.env*.local
