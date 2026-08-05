@@ -328,16 +328,6 @@ export function Header() {
               );
             })}
           </nav>
-          <div className="p-4">
-            <a
-              href="#book"
-              tabIndex={open ? 0 : -1}
-              onClick={(e) => anchor(e, "book")}
-              className="flex w-full items-center justify-center gap-2 bg-sage px-6 py-3.5 text-base font-medium text-night transition-colors hover:bg-cream"
-            >
-              {t.header.cta}
-            </a>
-          </div>
         </div>
       </div>
     </>
