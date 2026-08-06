@@ -179,25 +179,22 @@ function FilmFrame({
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [inView, setInView] = useState(false);
 
   useEffect(() => {
     const node = wrapRef.current;
     if (!node) return;
     const io = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
+      ([entry]) => {
+        const video = videoRef.current;
+        if (!video) return;
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
       { rootMargin: "220px 0px" }
     );
     io.observe(node);
     return () => io.disconnect();
   }, []);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (inView) video.play().catch(() => {});
-    else video.pause();
-  }, [inView]);
 
   return (
     <button
@@ -216,6 +213,7 @@ function FilmFrame({
           alt={item.title}
           fill
           unoptimized
+          draggable={false}
           sizes="(max-width: 1024px) 40vw, 280px"
           className="object-cover"
         />
@@ -259,7 +257,6 @@ function FilmStrip({
   const { t } = useLanguage();
   const rootRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const barRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
   const idxRef = useRef(0);
   const dragRef = useRef<{
@@ -320,7 +317,6 @@ function FilmStrip({
           "0"
         )} / ${String(maxIndex).padStart(2, "0")}`;
       }
-      if (barRef.current) gsap.set(barRef.current, { scaleX: clamped / maxIndex });
     },
     [items.length, getOverflow]
   );
@@ -329,7 +325,6 @@ function FilmStrip({
     const root = rootRef.current;
     const track = trackRef.current;
     if (!root || !track) return;
-    gsap.set(barRef.current, { scaleX: 0 });
     const onResize = () => {
       const frames = track.querySelectorAll("button") as unknown as HTMLElement[];
       const overflow = Math.max(0, track.scrollWidth - root.clientWidth);
@@ -376,6 +371,7 @@ function FilmStrip({
       startX = t.clientX;
       startY = t.clientY;
       swiping = false;
+      gsap.killTweensOf(track);
       startTrackX = (gsap.getProperty(track, "x") as number) || 0;
       startIdx = idxRef.current;
       step = getFrameStep();
@@ -421,6 +417,8 @@ function FilmStrip({
     if (e.pointerType === "touch") return;
     const track = trackRef.current;
     if (!track) return;
+    gsap.killTweensOf(track);
+    e.currentTarget.classList.add("is-dragging");
     dragRef.current = {
       x: e.clientX,
       y: e.clientY,
@@ -431,18 +429,13 @@ function FilmStrip({
     };
   };
 
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const drag = dragRef.current;
-    if (!drag || drag.id !== e.pointerId) return;
-    setTrackX(drag.startTrackX + (e.clientX - drag.x));
-  };
-
-  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+  const finishDrag = useCallback((x: number, y: number) => {
     const drag = dragRef.current;
     dragRef.current = null;
-    if (!drag || drag.id !== e.pointerId) return;
-    const dx = e.clientX - drag.x;
-    const dy = e.clientY - drag.y;
+    rootRef.current?.classList.remove("is-dragging");
+    if (!drag) return;
+    const dx = x - drag.x;
+    const dy = y - drag.y;
     if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.5) {
       goToIndex(drag.startIdx);
       return;
@@ -453,7 +446,38 @@ function FilmStrip({
       target = dx < 0 ? Math.max(target, drag.startIdx + 1) : Math.min(target, drag.startIdx - 1);
     }
     goToIndex(target);
+  }, [goToIndex]);
+
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.id !== e.pointerId) return;
+    setTrackX(drag.startTrackX + (e.clientX - drag.x));
   };
+
+  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.id !== e.pointerId) return;
+    finishDrag(e.clientX, e.clientY);
+  };
+
+  useEffect(() => {
+    const onWinUp = (e: PointerEvent) => {
+      if (!dragRef.current) return;
+      finishDrag(e.clientX, e.clientY);
+    };
+    const onWinCancel = () => {
+      if (!dragRef.current) return;
+      dragRef.current = null;
+      rootRef.current?.classList.remove("is-dragging");
+      goToIndex(idxRef.current);
+    };
+    window.addEventListener("pointerup", onWinUp);
+    window.addEventListener("pointercancel", onWinCancel);
+    return () => {
+      window.removeEventListener("pointerup", onWinUp);
+      window.removeEventListener("pointercancel", onWinCancel);
+    };
+  }, [finishDrag, goToIndex]);
 
   const onClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
     if (performance.now() < suppressUntilRef.current) {
@@ -472,7 +496,9 @@ function FilmStrip({
       onPointerUp={onPointerUp}
       onPointerCancel={() => {
         dragRef.current = null;
+        rootRef.current?.classList.remove("is-dragging");
       }}
+      onDragStart={(e) => e.preventDefault()}
       onClickCapture={onClickCapture}
     >
       <div className="pointer-events-none absolute left-5 top-5 z-20 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-mist/70 md:left-8">
@@ -505,10 +531,6 @@ function FilmStrip({
             {t.work.endNote}
           </span>
         </div>
-      </div>
-
-      <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 h-px bg-mist/30" aria-hidden="true">
-        <div ref={barRef} className="h-full w-full origin-left bg-sage/80" />
       </div>
     </div>
   );

@@ -47,6 +47,11 @@
   background: linear-gradient(to bottom, #3a2714, #2a1c0f 55%, #332313);
 }
 
+.is-dragging button {
+  transform: none !important;
+  transition: none !important;
+}
+
 html {
   scroll-padding-top: 88px;
 }
