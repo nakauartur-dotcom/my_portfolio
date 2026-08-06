@@ -11,7 +11,7 @@ import { useLanguage } from "@/components/language-provider";
 import { SectionHeading } from "@/components/section-heading";
 import { StampBadge } from "@/components/doodles";
 import { useSpringy } from "@/components/springy";
-import { scrollToY, startLenis, stopLenis } from "@/lib/scroll";
+import { startLenis, stopLenis } from "@/lib/scroll";
 import type { WorkItemData } from "@/i18n/translations";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -276,7 +276,7 @@ function FilmStrip({
       if (!st) return;
       const clamped = Math.max(0, Math.min(items.length - 1, i));
       const p = items.length > 1 ? clamped / (items.length - 1) : 0;
-      scrollToY(st.start + p * (st.end - st.start));
+      st.scroll(st.start + p * (st.end - st.start));
     },
     [items.length]
   );
@@ -297,7 +297,51 @@ function FilmStrip({
     return () => root.removeEventListener("wheel", onWheel);
   }, [goToIndex]);
 
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    let startX = 0;
+    let startY = 0;
+    let swiping = false;
+    const onTouchStart = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!t) return;
+      startX = t.clientX;
+      startY = t.clientY;
+      swiping = false;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!t) return;
+      const dx = t.clientX - startX;
+      const dy = t.clientY - startY;
+      if (!swiping && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        swiping = true;
+      }
+      if (swiping) e.preventDefault();
+    };
+    const onTouchEnd = (e: TouchEvent) => {
+      const t = e.changedTouches[0];
+      if (!t || !swiping) return;
+      const dx = t.clientX - startX;
+      const dy = t.clientY - startY;
+      if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        suppressUntilRef.current = performance.now() + 500;
+        goToIndex(idxRef.current + (dx < 0 ? 1 : -1));
+      }
+    };
+    root.addEventListener("touchstart", onTouchStart, { passive: true });
+    root.addEventListener("touchmove", onTouchMove, { passive: false });
+    root.addEventListener("touchend", onTouchEnd, { passive: true });
+    return () => {
+      root.removeEventListener("touchstart", onTouchStart);
+      root.removeEventListener("touchmove", onTouchMove);
+      root.removeEventListener("touchend", onTouchEnd);
+    };
+  }, [goToIndex]);
+
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "touch") return;
     dragRef.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
   };
 
