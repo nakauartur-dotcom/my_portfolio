@@ -262,19 +262,49 @@ function FilmStrip({
   const barRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
   const idxRef = useRef(0);
-  const dragRef = useRef<{ x: number; y: number; id: number } | null>(null);
+  const dragRef = useRef<{
+    x: number;
+    y: number;
+    id: number;
+    startTrackX: number;
+    startIdx: number;
+    step: number;
+  } | null>(null);
   const suppressUntilRef = useRef(0);
   const lastWheelRef = useRef(0);
 
+  const getOverflow = useCallback(() => {
+    const root = rootRef.current;
+    const track = trackRef.current;
+    if (!root || !track) return 0;
+    return Math.max(0, track.scrollWidth - root.clientWidth);
+  }, []);
+
+  const setTrackX = useCallback(
+    (x: number) => {
+      const track = trackRef.current;
+      if (!track) return;
+      const overflow = getOverflow();
+      gsap.set(track, { x: Math.max(-overflow, Math.min(0, x)) });
+    },
+    [getOverflow]
+  );
+
+  const getFrameStep = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return 1;
+    const frames = track.querySelectorAll("button") as unknown as HTMLElement[];
+    return ((frames[1]?.offsetLeft ?? 0) - (frames[0]?.offsetLeft ?? 0)) || 1;
+  }, []);
+
   const goToIndex = useCallback(
     (i: number) => {
-      const root = rootRef.current;
       const track = trackRef.current;
-      if (!root || !track) return;
+      if (!track) return;
       const maxIndex = items.length;
       const clamped = Math.max(0, Math.min(maxIndex, i));
       const frames = track.querySelectorAll("button") as unknown as HTMLElement[];
-      const overflow = Math.max(0, track.scrollWidth - root.clientWidth);
+      const overflow = getOverflow();
       const pad0 = frames[0]?.offsetLeft ?? 0;
       const targetX =
         clamped < maxIndex && frames[clamped]
@@ -292,7 +322,7 @@ function FilmStrip({
       }
       if (barRef.current) gsap.set(barRef.current, { scaleX: clamped / maxIndex });
     },
-    [items.length]
+    [items.length, getOverflow]
   );
 
   useLayoutEffect(() => {
@@ -332,9 +362,13 @@ function FilmStrip({
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root) return;
+    const track = trackRef.current;
+    if (!root || !track) return;
     let startX = 0;
     let startY = 0;
+    let startTrackX = 0;
+    let startIdx = 0;
+    let step = 1;
     let swiping = false;
     const onTouchStart = (e: TouchEvent) => {
       const t = e.touches[0];
@@ -342,6 +376,9 @@ function FilmStrip({
       startX = t.clientX;
       startY = t.clientY;
       swiping = false;
+      startTrackX = (gsap.getProperty(track, "x") as number) || 0;
+      startIdx = idxRef.current;
+      step = getFrameStep();
     };
     const onTouchMove = (e: TouchEvent) => {
       const t = e.touches[0];
@@ -351,7 +388,10 @@ function FilmStrip({
       if (!swiping && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5) {
         swiping = true;
       }
-      if (swiping) e.preventDefault();
+      if (swiping) {
+        e.preventDefault();
+        setTrackX(startTrackX + dx);
+      }
     };
     const onTouchEnd = (e: TouchEvent) => {
       const t = e.changedTouches[0];
@@ -360,7 +400,11 @@ function FilmStrip({
       const dy = t.clientY - startY;
       if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.5) {
         suppressUntilRef.current = performance.now() + 500;
-        goToIndex(idxRef.current + (dx < 0 ? 1 : -1));
+        let target = Math.round(startIdx - dx / step);
+        target = dx < 0 ? Math.max(target, startIdx + 1) : Math.min(target, startIdx - 1);
+        goToIndex(target);
+      } else {
+        goToIndex(startIdx);
       }
     };
     root.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -371,11 +415,26 @@ function FilmStrip({
       root.removeEventListener("touchmove", onTouchMove);
       root.removeEventListener("touchend", onTouchEnd);
     };
-  }, [goToIndex]);
+  }, [goToIndex, getFrameStep, setTrackX]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "touch") return;
-    dragRef.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    const track = trackRef.current;
+    if (!track) return;
+    dragRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      id: e.pointerId,
+      startTrackX: (gsap.getProperty(track, "x") as number) || 0,
+      startIdx: idxRef.current,
+      step: getFrameStep(),
+    };
+  };
+
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.id !== e.pointerId) return;
+    setTrackX(drag.startTrackX + (e.clientX - drag.x));
   };
 
   const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -384,10 +443,16 @@ function FilmStrip({
     if (!drag || drag.id !== e.pointerId) return;
     const dx = e.clientX - drag.x;
     const dy = e.clientY - drag.y;
-    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      suppressUntilRef.current = performance.now() + 500;
-      goToIndex(idxRef.current + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.5) {
+      goToIndex(drag.startIdx);
+      return;
     }
+    if (Math.abs(dx) > 56) suppressUntilRef.current = performance.now() + 500;
+    let target = Math.round(drag.startIdx - dx / drag.step);
+    if (Math.abs(dx) > 56) {
+      target = dx < 0 ? Math.max(target, drag.startIdx + 1) : Math.min(target, drag.startIdx - 1);
+    }
+    goToIndex(target);
   };
 
   const onClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -403,6 +468,7 @@ function FilmStrip({
       className="relative flex h-[100dvh] select-none items-center overflow-hidden"
       style={{ touchAction: "pan-y" }}
       onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={() => {
         dragRef.current = null;
