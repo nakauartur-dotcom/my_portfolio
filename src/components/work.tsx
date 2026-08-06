@@ -287,12 +287,9 @@ function FilmStrip({
     [getOverflow]
   );
 
-  const getFrameStep = useCallback(() => {
-    const track = trackRef.current;
-    if (!track) return 1;
-    const frames = track.querySelectorAll("button") as unknown as HTMLElement[];
-    return ((frames[1]?.offsetLeft ?? 0) - (frames[0]?.offsetLeft ?? 0)) || 1;
-  }, []);
+  const getStep = useCallback(() => {
+    return Math.max(getOverflow() / items.length, 1);
+  }, [getOverflow, items.length]);
 
   const goToIndex = useCallback(
     (i: number) => {
@@ -300,13 +297,7 @@ function FilmStrip({
       if (!track) return;
       const maxIndex = items.length;
       const clamped = Math.max(0, Math.min(maxIndex, i));
-      const frames = track.querySelectorAll("button") as unknown as HTMLElement[];
-      const overflow = getOverflow();
-      const pad0 = frames[0]?.offsetLeft ?? 0;
-      const targetX =
-        clamped < maxIndex && frames[clamped]
-          ? -Math.min(Math.max(0, frames[clamped].offsetLeft - pad0), overflow)
-          : -overflow;
+      const targetX = -(clamped / maxIndex) * getOverflow();
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduce) gsap.set(track, { x: targetX });
       else gsap.to(track, { x: targetX, duration: 0.7, ease: "power2.out" });
@@ -326,13 +317,8 @@ function FilmStrip({
     const track = trackRef.current;
     if (!root || !track) return;
     const onResize = () => {
-      const frames = track.querySelectorAll("button") as unknown as HTMLElement[];
       const overflow = Math.max(0, track.scrollWidth - root.clientWidth);
-      const pad0 = frames[0]?.offsetLeft ?? 0;
-      const targetX =
-        idxRef.current < items.length && frames[idxRef.current]
-          ? -Math.min(Math.max(0, frames[idxRef.current].offsetLeft - pad0), overflow)
-          : -overflow;
+      const targetX = -(idxRef.current / items.length) * overflow;
       gsap.set(track, { x: targetX });
     };
     window.addEventListener("resize", onResize);
@@ -374,7 +360,7 @@ function FilmStrip({
       gsap.killTweensOf(track);
       startTrackX = (gsap.getProperty(track, "x") as number) || 0;
       startIdx = idxRef.current;
-      step = getFrameStep();
+      step = getStep();
     };
     const onTouchMove = (e: TouchEvent) => {
       const t = e.touches[0];
@@ -411,7 +397,7 @@ function FilmStrip({
       root.removeEventListener("touchmove", onTouchMove);
       root.removeEventListener("touchend", onTouchEnd);
     };
-  }, [goToIndex, getFrameStep, setTrackX]);
+  }, [goToIndex, getStep, setTrackX]);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "touch") return;
@@ -425,7 +411,7 @@ function FilmStrip({
       id: e.pointerId,
       startTrackX: (gsap.getProperty(track, "x") as number) || 0,
       startIdx: idxRef.current,
-      step: getFrameStep(),
+      step: getStep(),
     };
   };
 
