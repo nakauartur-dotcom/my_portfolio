@@ -5,7 +5,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight, Play, X } from "@phosphor-icons/react";
 import { useLanguage } from "@/components/language-provider";
 import { SectionHeading } from "@/components/section-heading";
@@ -13,8 +12,6 @@ import { StampBadge } from "@/components/doodles";
 import { useSpringy } from "@/components/springy";
 import { startLenis, stopLenis } from "@/lib/scroll";
 import type { WorkItemData } from "@/i18n/translations";
-
-gsap.registerPlugin(ScrollTrigger);
 
 type WorkItem = WorkItemData;
 
@@ -264,7 +261,6 @@ function FilmStrip({
   const trackRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
-  const stRef = useRef<ScrollTrigger | null>(null);
   const idxRef = useRef(0);
   const dragRef = useRef<{ x: number; y: number; id: number } | null>(null);
   const suppressUntilRef = useRef(0);
@@ -272,14 +268,51 @@ function FilmStrip({
 
   const goToIndex = useCallback(
     (i: number) => {
-      const st = stRef.current;
-      if (!st) return;
-      const clamped = Math.max(0, Math.min(items.length - 1, i));
-      const p = items.length > 1 ? clamped / (items.length - 1) : 0;
-      st.scroll(st.start + p * (st.end - st.start));
+      const root = rootRef.current;
+      const track = trackRef.current;
+      if (!root || !track) return;
+      const maxIndex = items.length;
+      const clamped = Math.max(0, Math.min(maxIndex, i));
+      const frames = track.querySelectorAll("button") as unknown as HTMLElement[];
+      const overflow = Math.max(0, track.scrollWidth - root.clientWidth);
+      const pad0 = frames[0]?.offsetLeft ?? 0;
+      const targetX =
+        clamped < maxIndex && frames[clamped]
+          ? -Math.min(Math.max(0, frames[clamped].offsetLeft - pad0), overflow)
+          : -overflow;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) gsap.set(track, { x: targetX });
+      else gsap.to(track, { x: targetX, duration: 0.7, ease: "power2.out" });
+      idxRef.current = clamped;
+      if (counterRef.current) {
+        counterRef.current.textContent = `${String(Math.min(clamped, maxIndex - 1) + 1).padStart(
+          2,
+          "0"
+        )} / ${String(maxIndex).padStart(2, "0")}`;
+      }
+      if (barRef.current) gsap.set(barRef.current, { scaleX: clamped / maxIndex });
     },
     [items.length]
   );
+
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const track = trackRef.current;
+    if (!root || !track) return;
+    gsap.set(barRef.current, { scaleX: 0 });
+    const onResize = () => {
+      const frames = track.querySelectorAll("button") as unknown as HTMLElement[];
+      const overflow = Math.max(0, track.scrollWidth - root.clientWidth);
+      const pad0 = frames[0]?.offsetLeft ?? 0;
+      const targetX =
+        idxRef.current < items.length && frames[idxRef.current]
+          ? -Math.min(Math.max(0, frames[idxRef.current].offsetLeft - pad0), overflow)
+          : -overflow;
+      gsap.set(track, { x: targetX });
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [items.length]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -364,70 +397,11 @@ function FilmStrip({
     }
   };
 
-  useLayoutEffect(() => {
-    const root = rootRef.current;
-    const track = trackRef.current;
-    if (!root || !track) return;
-
-    const getDistance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-
-    const mm = gsap.matchMedia();
-
-    mm.add("(prefers-reduced-motion: reduce)", () => {
-      root.style.overflow = "auto";
-      root.style.height = "auto";
-      root.style.touchAction = "";
-      gsap.set(track, { clearProps: "all", position: "static" });
-    });
-
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      root.style.overflow = "hidden";
-      root.style.height = "100dvh";
-      root.style.touchAction = "pan-y";
-
-      gsap.set(barRef.current, { scaleX: 0 });
-
-      const tween = gsap.to(track, { x: () => -getDistance(), ease: "none" });
-
-      const st = ScrollTrigger.create({
-        trigger: root,
-        start: "top top",
-        end: () => "+=" + (getDistance() + window.innerHeight),
-        pin: true,
-        scrub: 1,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        animation: tween,
-        onUpdate: (self) => {
-          if (barRef.current) gsap.set(barRef.current, { scaleX: self.progress });
-          const i = Math.min(
-            items.length - 1,
-            Math.max(0, Math.round(self.progress * (items.length - 1)))
-          );
-          idxRef.current = i;
-          if (counterRef.current) {
-            counterRef.current.textContent = `${String(i + 1).padStart(2, "0")} / ${String(
-              items.length
-            ).padStart(2, "0")}`;
-          }
-        },
-      });
-
-      stRef.current = st;
-
-      return () => {
-        st.kill();
-        stRef.current = null;
-      };
-    });
-
-    return () => mm.revert();
-  }, [items]);
-
   return (
     <div
       ref={rootRef}
       className="relative flex h-[100dvh] select-none items-center overflow-hidden"
+      style={{ touchAction: "pan-y" }}
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
       onPointerCancel={() => {
