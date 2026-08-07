@@ -525,7 +525,22 @@ function FilmStrip({
 export function Work() {
   const { t } = useLanguage();
   const [active, setActive] = useState<number | null>(null);
-  const items = t.work.items;
+  const [extra, setExtra] = useState<WorkItem[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/videos")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!cancelled && d?.items) setExtra(d.items as WorkItem[]);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const items = [...t.work.items, ...extra];
 
   return (
     <section id="work" className="relative">
