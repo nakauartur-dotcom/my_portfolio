@@ -62,6 +62,7 @@ function Lightbox({
   const dragRef = useRef<{ x: number; y: number; id: number } | null>(null);
 
   const onDragStart = (e: React.PointerEvent) => {
+    if (e.target instanceof Element && e.target.closest("button")) return;
     const video = e.currentTarget.querySelector("video");
     if (video && e.target === video) {
       const r = video.getBoundingClientRect();
