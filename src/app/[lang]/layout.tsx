@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Bitter, Caveat, Golos_Text } from "next/font/google";
-import "../globals.css";
 import { LanguageProvider } from "@/components/language-provider";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import {
@@ -14,24 +12,6 @@ import {
   isoDuration,
 } from "@/lib/site";
 import { translations, type Language } from "@/i18n/translations";
-
-const bitter = Bitter({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-bitter",
-  display: "swap",
-});
-
-const golos = Golos_Text({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-golos",
-  display: "swap",
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  variable: "--font-caveat",
-  display: "swap",
-});
 
 export function generateStaticParams() {
   return [{ lang: "en" }, { lang: "pl" }];
@@ -104,87 +84,78 @@ export default async function RootLayout({
   if (lang !== "en" && lang !== "pl") notFound();
 
   return (
-    <html
-      lang={lang}
-      className={`${bitter.variable} ${golos.variable} ${caveat.variable} h-full antialiased`}
-      suppressHydrationWarning
-    >
-      <body
-        className="min-h-full flex flex-col"
-        suppressHydrationWarning
-      >
-        <LanguageProvider lang={lang}>
-          <SmoothScroll>{children}</SmoothScroll>
-        </LanguageProvider>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@graph": [
-                {
-                  "@type": "WebSite",
-                  name: lang === "pl" ? SITE_NAME_PL : SITE_NAME,
-                  url: SITE_URL,
-                  inLanguage: lang,
+    <>
+      <LanguageProvider lang={lang}>
+        <SmoothScroll>{children}</SmoothScroll>
+      </LanguageProvider>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "WebSite",
+                name: lang === "pl" ? SITE_NAME_PL : SITE_NAME,
+                url: SITE_URL,
+                inLanguage: lang,
+              },
+              {
+                "@type": ["LocalBusiness", "ProfessionalService"],
+                name: lang === "pl" ? SITE_NAME_PL : SITE_NAME,
+                description: translations[lang].seo.description,
+                url: SITE_URL,
+                image: absoluteUrl("/media/hero.webp"),
+                logo: absoluteUrl("/media/hero.webp"),
+                email: `mailto:${CONTACT.email}`,
+                telephone: CONTACT.phone,
+                priceRange: CONTACT.priceRange,
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: CONTACT.city,
+                  addressRegion: CONTACT.region,
+                  addressCountry: CONTACT.country,
+                  streetAddress: CONTACT.streetAddress,
                 },
-                {
-                  "@type": ["LocalBusiness", "ProfessionalService"],
-                  name: lang === "pl" ? SITE_NAME_PL : SITE_NAME,
-                  description: translations[lang].seo.description,
-                  url: SITE_URL,
-                  image: absoluteUrl("/media/hero.webp"),
-                  logo: absoluteUrl("/media/hero.webp"),
-                  email: `mailto:${CONTACT.email}`,
-                  telephone: CONTACT.phone,
-                  priceRange: CONTACT.priceRange,
-                  address: {
-                    "@type": "PostalAddress",
-                    addressLocality: CONTACT.city,
-                    addressRegion: CONTACT.region,
-                    addressCountry: CONTACT.country,
-                    streetAddress: CONTACT.streetAddress,
-                  },
-                  geo: {
-                    "@type": "GeoCoordinates",
-                    latitude: CONTACT.geo.lat,
-                    longitude: CONTACT.geo.lng,
-                  },
-                  openingHours: CONTACT.openingHours,
-                  areaServed: [
-                    {
-                      "@type": "City",
-                      name: "Gdańsk",
-                    },
-                    {
-                      "@type": "AdministrativeArea",
-                      name: "Trójmiasto",
-                    },
-                  ],
-                  founder: {
-                    "@type": "Person",
-                    name: "Artur",
-                    jobTitle: "Videographer",
-                    url: SITE_URL,
-                  },
-                  sameAs: CONTACT.socials,
+                geo: {
+                  "@type": "GeoCoordinates",
+                  latitude: CONTACT.geo.lat,
+                  longitude: CONTACT.geo.lng,
                 },
-                ...translations[lang].work.items.map((item, i) => ({
-                  "@type": "VideoObject",
-                  name: item.title,
-                  description: `${item.title} — ${item.category}`,
-                  thumbnailUrl: absoluteUrl(item.poster),
-                  contentUrl: absoluteUrl(item.video),
-                  duration: isoDuration(item.duration),
-                  uploadDate: SITE_PUBLISHED,
-                  inLanguage: lang,
-                  position: i + 1,
-                })),
-              ],
-            }),
-          }}
-        />
-      </body>
-    </html>
+                openingHours: CONTACT.openingHours,
+                areaServed: [
+                  {
+                    "@type": "City",
+                    name: "Gdańsk",
+                  },
+                  {
+                    "@type": "AdministrativeArea",
+                    name: "Trójmiasto",
+                  },
+                ],
+                founder: {
+                  "@type": "Person",
+                  name: "Artur",
+                  jobTitle: "Videographer",
+                  url: SITE_URL,
+                },
+                sameAs: CONTACT.socials,
+              },
+              ...translations[lang].work.items.map((item, i) => ({
+                "@type": "VideoObject",
+                name: item.title,
+                description: `${item.title} — ${item.category}`,
+                thumbnailUrl: absoluteUrl(item.poster),
+                contentUrl: absoluteUrl(item.video),
+                duration: isoDuration(item.duration),
+                uploadDate: SITE_PUBLISHED,
+                inLanguage: lang,
+                position: i + 1,
+              })),
+            ],
+          }),
+        }}
+      />
+    </>
   );
 }
