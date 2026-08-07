@@ -6,3 +6,4 @@ photo and video/
 .env*.local
 media-originals/
 .superpowers/
+tsconfig.tsbuildinfo
