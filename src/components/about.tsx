@@ -50,6 +50,28 @@ export function About() {
                 className="mt-6 max-w-[58ch] text-lg leading-relaxed text-mist md:text-xl"
               />
             </Reveal>
+            <Reveal delay={0.3}>
+              <ul className="mt-10 flex flex-col md:mt-12">
+                {t.about.stats.map((s) => (
+                  <li
+                    key={s.num}
+                    className="flex items-baseline justify-between gap-6 border-t border-cream/10 py-5 last:border-b md:py-6"
+                  >
+                    <span className="flex items-baseline gap-4 md:gap-5">
+                      <span className="font-sans text-[11px] tracking-[0.2em] text-sage">
+                        {s.num}
+                      </span>
+                      <span className="font-serif text-2xl leading-tight text-cream md:text-3xl">
+                        {s.value}
+                      </span>
+                    </span>
+                    <span className="text-right font-sans text-sm leading-relaxed text-mist md:text-base">
+                      {s.label}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </div>
 

@@ -49,34 +49,26 @@ const en = {
       { text: "." },
     ] as RichText,
     p1: [
-      { text: "I'm Artur. I film, direct and edit " },
-      { text: "entire projects myself", italic: true, highlight: true },
       {
-        text: ". One person from the first shot to the final grade, so the story keeps ",
+        text: "6 years behind the camera taught me one thing — people remember feelings, not transitions.",
       },
-      { text: "one voice", italic: true },
-      { text: " from start to finish." },
     ] as RichText,
     p2: [
       {
-        text: "Modern equipment, steady hands and a calm approach on set. You get quiet direction, clear communication and footage that feels like ",
+        text: "I'm Artur, a videographer based in Gdańsk. From filming to editing and color grading, every project stays with one person from start to finish.",
       },
-      { text: "a memory, not a recording", italic: true, highlight: true },
-      { text: "." },
     ] as RichText,
     p3: [
       {
-        text: "Based in ",
-      },
-      { text: "Gdańsk", italic: true, highlight: true },
-      {
-        text: ", I keep the kit light so it never gets between me and the moment. Weddings, small films, music videos, quiet corners of the city — I show up alone, set up in minutes and ",
-      },
-      { text: "let the day play out", italic: true },
-      {
-        text: " instead of staging it. What I bring home is the golden-hour light, honest sound and cuts that follow the feeling, not the clock.",
+        text: "I create commercial films with a cinematic approach, focusing on atmosphere, honest moments and timeless visuals.",
       },
     ] as RichText,
+    stats: [
+      { num: "01", value: "6+ years", label: "in video production" },
+      { num: "02", value: "65+ projects", label: "completed" },
+      { num: "03", value: "Based in Gdańsk", label: "available across Poland" },
+      { num: "04", value: "One person", label: "from concept to delivery" },
+    ],
     kit: [
       {
         title: "Camera",
@@ -284,34 +276,26 @@ const pl: typeof en = {
       { text: "." },
     ] as RichText,
     p1: [
-      { text: "Jestem Artur. Sam filmuję, reżyseruję i montuję " },
-      { text: "całe projekty", italic: true, highlight: true },
       {
-        text: ". Jedna osoba od pierwszego ujęcia po końcową korektę, więc historia ma ",
+        text: "6 lat za kamerą nauczyło mnie jednego — ludzie pamiętają uczucia, nie przejścia.",
       },
-      { text: "jeden głos", italic: true },
-      { text: " od początku do końca." },
     ] as RichText,
     p2: [
       {
-        text: "Nowoczesny sprzęt, pewna ręka i spokojne prowadzenie na planie. Dostajesz ciszę w reżyserii, jasną komunikację i materiał, który czuje się jak ",
+        text: "Jestem Artur, wideograf z Gdańska. Od nagrania po montaż i korekcję kolorów — każdy projekt prowadzę sam, od początku do końca.",
       },
-      { text: "wspomnienie, nie nagranie", italic: true, highlight: true },
-      { text: "." },
     ] as RichText,
     p3: [
       {
-        text: "Na co dzień w ",
-      },
-      { text: "Gdańsku", italic: true, highlight: true },
-      {
-        text: ", z lekkim zestawem, który nigdy nie staje między mną a chwilą. Śluby, krótkie filmy, teledyski, ciche zakątki miasta — przyjeżdżam sam, rozstawiam się w kilka minut i ",
-      },
-      { text: "pozwalam dniu płynąć", italic: true },
-      {
-        text: " zamiast go reżyserować. Wracam z golden-hour światłem, uczciwym dźwiękiem i cięciami, które idą za emocją, nie za zegarem.",
+        text: "Tworzę filmy komercyjne w kinowym stylu, skupiając się na atmosferze, szczerych momentach i ponadczasowym obrazie.",
       },
     ] as RichText,
+    stats: [
+      { num: "01", value: "6+ lat", label: "w produkcji wideo" },
+      { num: "02", value: "65+ projektów", label: "zrealizowanych" },
+      { num: "03", value: "Gdańsk", label: "dostępność w całej Polsce" },
+      { num: "04", value: "Jedna osoba", label: "od koncepcji do realizacji" },
+    ],
     kit: [
       {
         title: "Kamera",
