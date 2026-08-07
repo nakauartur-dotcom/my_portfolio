@@ -38,7 +38,7 @@ function LangSwitcher({ compact = false }: { compact?: boolean }) {
     <Link
       href={`/${code}`}
       onClick={() => setLang(code)}
-      className={`font-mono text-[11px] tracking-[0.22em] uppercase transition-colors ${
+      className={`font-sans text-[11px] tracking-[0.22em] uppercase transition-colors ${
         lang === code ? "text-sage" : "text-mist hover:text-cream"
       } ${compact ? "px-1 py-2" : "px-2 py-2"}`}
       aria-current={lang === code ? "true" : undefined}
@@ -205,7 +205,7 @@ export function Header() {
             <span className="font-serif text-lg tracking-[0.28em] uppercase">
               Sanctuary
             </span>
-            <span className="mt-1.5 flex items-center gap-1.5 font-mono text-[9px] tracking-[0.18em] uppercase text-mist">
+            <span className="mt-1.5 flex items-center gap-1.5 font-sans text-[10px] tracking-[0.18em] uppercase text-mist">
               <span
                 className="h-1.5 w-1.5 rounded-full bg-sage animate-pulse"
                 aria-hidden="true"
@@ -324,7 +324,7 @@ export function Header() {
                     <Icon size={20} className="text-sage" />
                     {t.nav[item.key]}
                   </span>
-                  <span className="font-mono text-[11px] tracking-[0.2em] text-mist">
+                  <span className="font-sans text-[11px] tracking-[0.2em] text-mist">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </a>

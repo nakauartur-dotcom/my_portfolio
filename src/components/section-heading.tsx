@@ -18,7 +18,7 @@ export function SectionHeading({
     <div className="relative border-t border-cream/15 pt-4 md:pt-6">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="relative">
-          <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-sage">
+          <p className="flex items-center gap-3 font-sans text-[11px] uppercase tracking-[0.22em] text-sage">
             <span>{index}</span>
             <span className="inline-block h-px w-10 bg-sage/60" aria-hidden="true" />
             <span>{label}</span>

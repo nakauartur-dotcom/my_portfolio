@@ -148,7 +148,7 @@ export function DatePicker({ id, value, onChange, lang, text, placeholder, error
               {text.weekdays.map((w) => (
                 <span
                   key={w}
-                  className="flex h-7 items-center justify-center font-mono text-[10px] uppercase tracking-[0.18em] text-mist/70"
+                  className="flex h-7 items-center justify-center font-sans text-[10px] uppercase tracking-[0.18em] text-mist/70"
                 >
                   {w}
                 </span>
@@ -168,7 +168,7 @@ export function DatePicker({ id, value, onChange, lang, text, placeholder, error
                     onClick={() => pick(day)}
                     onMouseEnter={(e) => !isPast && springyIn(e.currentTarget, 1.18)}
                     onMouseLeave={(e) => !isPast && springyOut(e.currentTarget)}
-                    className={`flex h-9 w-full items-center justify-center font-mono text-xs transition-colors ${
+                    className={`flex h-9 w-full items-center justify-center font-sans text-xs transition-colors ${
                       isSelected
                         ? "bg-sage text-night"
                         : isPast

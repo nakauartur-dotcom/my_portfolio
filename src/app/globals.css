@@ -3,7 +3,7 @@
 @theme inline {
   --font-sans: var(--font-golos), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-bitter), Georgia, "Times New Roman", serif;
-  --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
+  --font-hand: var(--font-caveat), cursive;
 
   --color-night: #17100a; /* тёплый кинематографичный фон */
   --color-ember: #251a12; /* карточки, секции */

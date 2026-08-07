@@ -111,7 +111,7 @@ export function StampBadge({
           <path id="stamp-circle" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" />
         </defs>
         <text
-          className="font-mono text-[10.5px] uppercase"
+          className="font-sans text-[11px] uppercase"
           style={{ letterSpacing: "0.32em" }}
           fill="currentColor"
           stroke="none"

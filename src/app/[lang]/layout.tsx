@@ -4,7 +4,15 @@ import { Bitter, Caveat, Golos_Text } from "next/font/google";
 import "../globals.css";
 import { LanguageProvider } from "@/components/language-provider";
 import { SmoothScroll } from "@/components/smooth-scroll";
-import { SITE_URL } from "@/lib/site";
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_NAME_PL,
+  SITE_PUBLISHED,
+  CONTACT,
+  absoluteUrl,
+  isoDuration,
+} from "@/lib/site";
 import { translations, type Language } from "@/i18n/translations";
 
 const bitter = Bitter({
@@ -37,6 +45,7 @@ export async function generateMetadata({
   const { lang } = await params;
   if (lang !== "en" && lang !== "pl") notFound();
   const meta = translations[lang].seo;
+  const geo = `${CONTACT.geo.lat};${CONTACT.geo.lng}`;
   return {
     title: meta.title,
     description: meta.description,
@@ -55,7 +64,7 @@ export async function generateMetadata({
       type: "website",
       locale: lang === "pl" ? "pl_PL" : "en_US",
       url: `/${lang}`,
-      siteName: "Sanctuary",
+      siteName: lang === "pl" ? SITE_NAME_PL : SITE_NAME,
       images: [
         {
           url: "/media/hero.webp",
@@ -70,6 +79,12 @@ export async function generateMetadata({
       title: meta.title,
       description: meta.description,
       images: ["/media/hero.webp"],
+    },
+    other: {
+      "geo.region": CONTACT.regionCode,
+      "geo.placename": CONTACT.city,
+      "geo.position": geo,
+      ICBM: geo,
     },
   };
 }
@@ -109,18 +124,62 @@ export default async function RootLayout({
               "@graph": [
                 {
                   "@type": "WebSite",
-                  name: "Sanctuary · Videography by Artur",
+                  name: lang === "pl" ? SITE_NAME_PL : SITE_NAME,
                   url: SITE_URL,
                   inLanguage: lang,
                 },
                 {
-                  "@type": "Person",
-                  name: "Artur",
-                  jobTitle: "Videographer",
+                  "@type": ["LocalBusiness", "ProfessionalService"],
+                  name: lang === "pl" ? SITE_NAME_PL : SITE_NAME,
+                  description: translations[lang].seo.description,
                   url: SITE_URL,
-                  email: "mailto:antonsokol1542@mail.ru",
-                  sameAs: ["https://instagram.com/san_ctuaryy"],
+                  image: absoluteUrl("/media/hero.webp"),
+                  logo: absoluteUrl("/media/hero.webp"),
+                  email: `mailto:${CONTACT.email}`,
+                  telephone: CONTACT.phone,
+                  priceRange: CONTACT.priceRange,
+                  address: {
+                    "@type": "PostalAddress",
+                    addressLocality: CONTACT.city,
+                    addressRegion: CONTACT.region,
+                    addressCountry: CONTACT.country,
+                    streetAddress: CONTACT.streetAddress,
+                  },
+                  geo: {
+                    "@type": "GeoCoordinates",
+                    latitude: CONTACT.geo.lat,
+                    longitude: CONTACT.geo.lng,
+                  },
+                  openingHours: CONTACT.openingHours,
+                  areaServed: [
+                    {
+                      "@type": "City",
+                      name: "Gdańsk",
+                    },
+                    {
+                      "@type": "AdministrativeArea",
+                      name: "Trójmiasto",
+                    },
+                  ],
+                  founder: {
+                    "@type": "Person",
+                    name: "Artur",
+                    jobTitle: "Videographer",
+                    url: SITE_URL,
+                  },
+                  sameAs: CONTACT.socials,
                 },
+                ...translations[lang].work.items.map((item, i) => ({
+                  "@type": "VideoObject",
+                  name: item.title,
+                  description: `${item.title} — ${item.category}`,
+                  thumbnailUrl: absoluteUrl(item.poster),
+                  contentUrl: absoluteUrl(item.video),
+                  duration: isoDuration(item.duration),
+                  uploadDate: SITE_PUBLISHED,
+                  inLanguage: lang,
+                  position: i + 1,
+                })),
               ],
             }),
           }}

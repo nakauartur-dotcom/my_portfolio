@@ -136,14 +136,14 @@ export function EquipmentShowcase({
                 >
                   <div className="flex items-center gap-4 md:gap-5">
                     <div className="flex min-w-0 flex-1 items-baseline gap-4 md:gap-5">
-                      <span className="font-mono text-[11px] tracking-[0.2em] text-sage">
+                      <span className="font-sans text-[11px] tracking-[0.2em] text-sage">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <div className="min-w-0">
                         <p className="font-serif text-2xl leading-tight text-cream md:text-4xl">
                           {item.title}
                         </p>
-                        <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.22em] text-mist md:mt-2">
+                        <p className="mt-1 font-sans text-[11px] uppercase tracking-[0.22em] text-mist md:mt-2">
                           {item.value}
                         </p>
                         <p className="mt-1.5 text-sm leading-relaxed text-mist md:text-base">

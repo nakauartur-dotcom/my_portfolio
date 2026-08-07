@@ -65,10 +65,14 @@ export function Footer() {
         <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-6">
           <div className="md:col-span-5">
             <div className="flex flex-col leading-none text-cream">
-              <span className="font-serif text-2xl tracking-[0.28em] uppercase">
+              <span className="font-serif text-lg tracking-[0.28em] uppercase">
                 Sanctuary
               </span>
-              <span className="mt-2 font-mono text-[10px] tracking-[0.18em] uppercase text-mist">
+              <span className="mt-1.5 flex items-center gap-1.5 font-sans text-[10px] tracking-[0.18em] uppercase text-mist">
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-sage animate-pulse"
+                  aria-hidden="true"
+                />
                 {t.header.tagline}
               </span>
             </div>
@@ -83,7 +87,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3 md:col-start-7">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-mist">
+            <p className="font-sans text-[11px] uppercase tracking-[0.22em] text-mist">
               {lang === "en" ? "Menu" : "Menu"}
             </p>
             <ul className="mt-5 flex flex-col gap-3 text-sm">
@@ -102,7 +106,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-mist">
+            <p className="font-sans text-[11px] uppercase tracking-[0.22em] text-mist">
               {t.book.contactLabel}
             </p>
             <ul className="mt-5 flex flex-col gap-3 text-sm text-mist">

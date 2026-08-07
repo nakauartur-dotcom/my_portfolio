@@ -95,7 +95,7 @@ function Lightbox({
       onClick={onClose}
     >
       <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between px-5 py-4 md:px-8 md:py-5">
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-mist">
+        <p className="font-sans text-[11px] uppercase tracking-[0.22em] text-mist">
           {item.title}
         </p>
         <button
@@ -131,7 +131,7 @@ function Lightbox({
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
             <div>
               <p className="font-serif text-2xl text-cream md:text-3xl">{item.title}</p>
-              <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.22em] text-sage">
+              <p className="mt-1 font-sans text-[11px] uppercase tracking-[0.22em] text-sage">
                 {item.category} · {item.duration}
               </p>
             </div>
@@ -235,11 +235,11 @@ function FilmFrame({
         </div>
       </div>
       <div className="flex w-full items-center justify-between gap-3 overflow-hidden border-t border-mist/15 bg-night/85 px-3 py-2">
-        <span className="flex min-w-0 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-mist">
+        <span className="flex min-w-0 items-center gap-2 font-sans text-[10px] uppercase tracking-[0.18em] text-mist">
           <span className="shrink-0 text-sage">{String(index + 1).padStart(2, "0")}</span>
           <span className="truncate">{item.title}</span>
         </span>
-        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-mist/70">
+        <span className="shrink-0 font-sans text-[10px] uppercase tracking-[0.18em] text-mist/70">
           {item.category} · {item.duration}
         </span>
       </div>
@@ -487,13 +487,13 @@ function FilmStrip({
       onDragStart={(e) => e.preventDefault()}
       onClickCapture={onClickCapture}
     >
-      <div className="pointer-events-none absolute left-5 top-5 z-20 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-mist/70 md:left-8">
+      <div className="pointer-events-none absolute left-5 top-5 z-20 flex items-center gap-3 font-sans text-[11px] uppercase tracking-[0.22em] text-mist/70 md:left-8">
         <span ref={counterRef}>01 / {String(items.length).padStart(2, "0")}</span>
         <span className="h-px w-6 bg-mist/40" aria-hidden="true" />
         <span>{t.work.reels}</span>
       </div>
 
-      <div className="pointer-events-none absolute right-6 top-5 z-20 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-mist/70 md:right-10">
+      <div className="pointer-events-none absolute right-6 top-5 z-20 flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.22em] text-mist/70 md:right-10">
         <span>{t.work.label}</span>
         <ArrowRight size={14} />
       </div>
@@ -557,7 +557,7 @@ export function Work() {
       <FilmStrip items={items} onOpen={setActive} />
 
       <div className="mx-auto max-w-[1400px] px-5 py-16 md:px-8 md:py-20">
-        <p className="border-t border-cream/15 pt-6 font-mono text-[10px] uppercase tracking-[0.3em] text-mist/40">
+        <p className="border-t border-cream/15 pt-6 font-sans text-[11px] uppercase tracking-[0.22em] text-mist/40">
           {t.work.label} · 35mm
         </p>
       </div>
