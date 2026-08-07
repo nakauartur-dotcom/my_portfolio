@@ -6,10 +6,7 @@ import type { UploadedVideo } from "@/lib/videos";
 type Status = "idle" | "sending" | "done";
 
 export default function AdminPage() {
-  const [authed, setAuthed] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return sessionStorage.getItem("admin_ok") === "1";
-  });
+  const [authed, setAuthed] = useState(false);
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState(false);
 
@@ -46,6 +43,10 @@ export default function AdminPage() {
   useEffect(() => {
     if (authed) load();
   }, [authed, load]);
+
+  useEffect(() => {
+    if (sessionStorage.getItem("admin_ok") === "1") setAuthed(true);
+  }, []);
 
   const login = (e: React.FormEvent) => {
     e.preventDefault();
