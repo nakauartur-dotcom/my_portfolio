@@ -20,12 +20,25 @@ export default function AdminPage() {
   const [error, setError] = useState("");
 
   const [items, setItems] = useState<UploadedVideo[]>([]);
+  const [hidden, setHidden] = useState<string[]>([]);
+  const [listError, setListError] = useState("");
+
+  const DEFAULT_VIDEOS = [
+    { title: "The art of night work", video: "/media/IMG_1208.MP4" },
+    { title: "Black Afgano", video: "/media/IMG_0102.MP4" },
+    { title: "Black Afgano", video: "/media/IMG_0107.MP4" },
+    { title: "For music band", video: "/media/IMG_0363.MP4" },
+    { title: "Marie Ceramics", video: "/media/IMG_0554.MP4" },
+    { title: "For Cut & Punch", video: "/media/IMG_0925.MP4" },
+    { title: "Elektroniczny Cybuch", video: "/media/IMG_0979.MP4" },
+  ];
 
   const load = useCallback(() => {
     fetch("/api/videos")
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d?.items) setItems(d.items);
+        if (Array.isArray(d?.hidden)) setHidden(d.hidden);
       })
       .catch(() => {});
   }, []);
@@ -94,6 +107,25 @@ export default function AdminPage() {
       headers: { "x-admin-password": password },
     });
     if (res.ok) load();
+  };
+
+  const toggleHidden = async (video: string) => {
+    const isHidden = hidden.includes(video);
+    const res = await fetch("/api/videos/hide", {
+      method: "POST",
+      headers: {
+        "x-admin-password": password,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({ video, hidden: !isHidden }),
+    });
+    if (!res.ok) {
+      const d = await res.json().catch(() => null);
+      setListError(d?.error ?? "hide failed");
+      return;
+    }
+    setListError("");
+    setHidden(isHidden ? hidden.filter((v) => v !== video) : [...hidden, video]);
   };
 
   if (!authed) {
@@ -197,6 +229,38 @@ export default function AdminPage() {
           {status === "sending" ? "Uploading…" : "Upload video"}
         </button>
       </form>
+
+      <h2 className="mt-12 font-serif text-2xl text-cream">Site videos</h2>
+      {listError && (
+        <p className="mt-3 text-sm text-sage" role="alert">
+          {listError}
+        </p>
+      )}
+      <ul className="mt-4 flex flex-col border-t border-cream/15">
+        {DEFAULT_VIDEOS.map((v) => {
+          const isHidden = hidden.includes(v.video);
+          return (
+            <li
+              key={v.video}
+              className={`flex items-center justify-between gap-4 border-b border-cream/15 py-4 ${
+                isHidden ? "opacity-40" : ""
+              }`}
+            >
+              <div className="min-w-0">
+                <p className="truncate text-cream">{v.title}</p>
+                <p className="mt-0.5 text-xs text-mist">{v.video}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => toggleHidden(v.video)}
+                className="shrink-0 text-sm text-mist transition-colors hover:text-sage"
+              >
+                {isHidden ? "Restore" : "Hide"}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
 
       <h2 className="mt-12 font-serif text-2xl text-cream">Uploaded videos</h2>
       {items.length === 0 && (
