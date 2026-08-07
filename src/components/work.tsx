@@ -527,6 +527,7 @@ export function Work() {
   const { t } = useLanguage();
   const [active, setActive] = useState<number | null>(null);
   const [extra, setExtra] = useState<WorkItem[]>([]);
+  const [hidden, setHidden] = useState<string[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -534,6 +535,7 @@ export function Work() {
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!cancelled && d?.items) setExtra(d.items as WorkItem[]);
+        if (!cancelled && Array.isArray(d?.hidden)) setHidden(d.hidden as string[]);
       })
       .catch(() => {});
     return () => {
@@ -541,7 +543,7 @@ export function Work() {
     };
   }, []);
 
-  const items = [...t.work.items, ...extra];
+  const items = [...t.work.items.filter((i) => !hidden.includes(i.video)), ...extra];
 
   return (
     <section id="work" className="relative">
