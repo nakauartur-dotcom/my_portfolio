@@ -5,7 +5,6 @@ import {
   deleteBlobFiles,
   readHiddenDefaults,
   readUploadedVideos,
-  writeHiddenDefaults,
   writeUploadedVideos,
   type UploadedVideo,
 } from "@/lib/videos";
@@ -29,29 +28,7 @@ export async function GET() {
   return NextResponse.json({ items, hidden });
 }
 
-async function hideVideos(request: NextRequest) {
-  if (!configured()) {
-    return NextResponse.json({ error: "storage or admin not configured" }, { status: 503 });
-  }
-  if (!authed(request)) return unauthorized();
-
-  const body = await request.json().catch(() => null);
-  const video = typeof body?.video === "string" ? body.video : "";
-  const hidden = body?.hidden === true;
-  if (!video) {
-    return NextResponse.json({ error: "missing video" }, { status: 400 });
-  }
-
-  let list = await readHiddenDefaults();
-  if (hidden && !list.includes(video)) list = [...list, video];
-  if (!hidden) list = list.filter((v) => v !== video);
-  await writeHiddenDefaults(list);
-  return NextResponse.json({ ok: true, hidden: list });
-}
-
 export async function POST(request: NextRequest) {
-  const contentType = request.headers.get("content-type") ?? "";
-  if (contentType.includes("application/json")) return hideVideos(request);
   if (!configured()) {
     return NextResponse.json({ error: "storage or admin not configured" }, { status: 503 });
   }
