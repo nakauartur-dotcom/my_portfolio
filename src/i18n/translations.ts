@@ -106,8 +106,8 @@ const en = {
     reels: "35mm reels",
     items: [
       {
-        title: "Quiet bakery",
-        category: "Short film",
+        title: "The art of night work",
+        category: "Commercial",
         duration: "0:24",
         video: "/media/IMG_1208.MP4",
         poster: "/media/posters/IMG_1208.jpg",
@@ -115,8 +115,8 @@ const en = {
         ratio: "portrait",
       },
       {
-        title: "Fields of silence",
-        category: "Documentary",
+        title: "Black Afgano",
+        category: "Commercial",
         duration: "0:08",
         video:
           "/media/IMG_0102.MP4",
@@ -125,8 +125,8 @@ const en = {
         ratio: "video",
       },
       {
-        title: "Golden hour, kept",
-        category: "Wedding film",
+        title: "Black Afgano",
+        category: "Commercial",
         duration: "0:09",
         video:
           "/media/IMG_0107.MP4",
@@ -135,7 +135,7 @@ const en = {
         ratio: "portrait",
       },
       {
-        title: "The last train",
+        title: "For music band",
         category: "Music video",
         duration: "0:15",
         video:
@@ -145,7 +145,7 @@ const en = {
         ratio: "portrait",
       },
       {
-        title: "Salt air",
+        title: "Marie Ceramics",
         category: "Commercial",
         duration: "0:19",
         video:
@@ -155,8 +155,8 @@ const en = {
         ratio: "video",
       },
       {
-        title: "Forest, still",
-        category: "Event film",
+        title: "For Cut & Punch",
+        category: "Commercial",
         duration: "0:17",
         video:
           "/media/IMG_0925.MP4",
@@ -165,8 +165,8 @@ const en = {
         ratio: "square",
       },
       {
-        title: "City after rain",
-        category: "Real estate",
+        title: "Elektroniczny Cybuch",
+        category: "Commercial",
         duration: "0:24",
         video:
           "/media/IMG_0979.MP4",
@@ -333,8 +333,8 @@ const pl: typeof en = {
     reels: "klisze 35mm",
     items: [
       {
-        title: "Cicha piekarnia",
-        category: "Film krótkometrażowy",
+        title: "The art of night work",
+        category: "Commercial",
         duration: "0:24",
         video: "/media/IMG_1208.MP4",
         poster: "/media/posters/IMG_1208.jpg",
@@ -342,8 +342,8 @@ const pl: typeof en = {
         ratio: "portrait",
       },
       {
-        title: "Pola ciszy",
-        category: "Dokument",
+        title: "Black Afgano",
+        category: "Commercial",
         duration: "0:08",
         video:
           "/media/IMG_0102.MP4",
@@ -352,8 +352,8 @@ const pl: typeof en = {
         ratio: "video",
       },
       {
-        title: "Złota godzina, zatrzymana",
-        category: "Film ślubny",
+        title: "Black Afgano",
+        category: "Commercial",
         duration: "0:09",
         video:
           "/media/IMG_0107.MP4",
@@ -362,8 +362,8 @@ const pl: typeof en = {
         ratio: "portrait",
       },
       {
-        title: "Ostatni pociąg",
-        category: "Teledysk",
+        title: "For music band",
+        category: "Music video",
         duration: "0:15",
         video:
           "/media/IMG_0363.MP4",
@@ -372,8 +372,8 @@ const pl: typeof en = {
         ratio: "portrait",
       },
       {
-        title: "Morskie powietrze",
-        category: "Reklama",
+        title: "Marie Ceramics",
+        category: "Commercial",
         duration: "0:19",
         video:
           "/media/IMG_0554.MP4",
@@ -382,8 +382,8 @@ const pl: typeof en = {
         ratio: "video",
       },
       {
-        title: "Las, w bezruchu",
-        category: "Film eventowy",
+        title: "For Cut & Punch",
+        category: "Commercial",
         duration: "0:17",
         video:
           "/media/IMG_0925.MP4",
@@ -392,8 +392,8 @@ const pl: typeof en = {
         ratio: "square",
       },
       {
-        title: "Miasto po deszczu",
-        category: "Nieruchomości",
+        title: "Elektroniczny Cybuch",
+        category: "Commercial",
         duration: "0:24",
         video:
           "/media/IMG_0979.MP4",
