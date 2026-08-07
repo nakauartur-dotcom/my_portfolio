@@ -125,7 +125,14 @@ export default function AdminPage() {
       return;
     }
     setListError("");
-    setHidden(isHidden ? hidden.filter((v) => v !== video) : [...hidden, video]);
+    const d = await res.json().catch(() => null);
+    setHidden(
+      Array.isArray(d?.hidden)
+        ? d.hidden
+        : isHidden
+          ? hidden.filter((v) => v !== video)
+          : [...hidden, video]
+    );
   };
 
   if (!authed) {

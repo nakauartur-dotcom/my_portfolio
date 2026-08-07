@@ -22,10 +22,13 @@ export async function POST(request: NextRequest) {
 
   const body = await request.json().catch(() => null);
   const video = typeof body?.video === "string" ? body.video : "";
-  const hidden = body?.hidden === true;
   if (!video) {
     return NextResponse.json({ error: "missing video" }, { status: 400 });
   }
+  if (typeof body?.hidden !== "boolean") {
+    return NextResponse.json({ error: "missing hidden" }, { status: 400 });
+  }
+  const hidden = body.hidden;
 
   let list = await readHiddenDefaults();
   if (hidden && !list.includes(video)) list = [...list, video];
