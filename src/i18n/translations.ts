@@ -125,7 +125,7 @@ const en = {
         ratio: "video",
       },
       {
-        title: "Black Afgano",
+        title: "Always with me",
         category: "Commercial",
         duration: "0:09",
         video:
@@ -352,7 +352,7 @@ const pl: typeof en = {
         ratio: "video",
       },
       {
-        title: "Black Afgano",
+        title: "Always with me",
         category: "Commercial",
         duration: "0:09",
         video:
