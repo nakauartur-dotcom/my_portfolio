@@ -85,7 +85,8 @@ git commit -m "feat: add hidden defaults blob helpers"
 ### Task 2: API — expose hidden + toggle endpoint
 
 **Files:**
-- Modify: `src/app/api/videos/route.ts`
+- Create: `src/app/api/videos/hide/route.ts`
+- Modify: `src/app/api/videos/route.ts` (imports + GET only)
 
 **Interfaces:**
 - Consumes: `readHiddenDefaults`, `writeHiddenDefaults` from Task 1.
@@ -119,12 +120,28 @@ export async function GET() {
 }
 ```
 
-- [ ] **Step 3: Add hide handler + route POST by content type**
+- [ ] **Step 3: Add dedicated hide route**
 
-Add this function above `export async function POST`:
+Create `src/app/api/videos/hide/route.ts` with the hide handler (dedicated route — matches the spec endpoint `POST /api/videos/hide`; the upload route stays form-data-only):
 
 ```ts
-async function hideVideos(request: NextRequest) {
+import { NextRequest, NextResponse } from "next/server";
+import { blobConfigured, readHiddenDefaults, writeHiddenDefaults } from "@/lib/videos";
+
+function unauthorized() {
+  return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+}
+
+function configured() {
+  if (blobConfigured() && process.env.ADMIN_PASSWORD) return true;
+  return false;
+}
+
+function authed(request: NextRequest) {
+  return request.headers.get("x-admin-password") === process.env.ADMIN_PASSWORD;
+}
+
+export async function POST(request: NextRequest) {
   if (!configured()) {
     return NextResponse.json({ error: "storage or admin not configured" }, { status: 503 });
   }
@@ -145,16 +162,7 @@ async function hideVideos(request: NextRequest) {
 }
 ```
 
-Replace the first line of `POST` so JSON requests go to `hideVideos`, everything else keeps the upload path:
-
-```ts
-export async function POST(request: NextRequest) {
-  const contentType = request.headers.get("content-type") ?? "";
-  if (contentType.includes("application/json")) return hideVideos(request);
-  if (!configured()) {
-```
-
-(The rest of the existing `POST` upload code stays unchanged.)
+No changes to `src/app/api/videos/route.ts` in this task (its POST stays upload-only; GET is extended in Step 2).
 
 - [ ] **Step 4: Verify**
 
