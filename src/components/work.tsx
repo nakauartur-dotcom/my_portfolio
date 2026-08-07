@@ -503,7 +503,7 @@ function FilmStrip({
           <div className="film-holes absolute left-0 right-0 top-3.5" aria-hidden="true" />
           <div className="film-holes absolute bottom-3.5 left-0 right-0" aria-hidden="true" />
           {items.map((item, i) => (
-            <FilmFrame key={item.title} item={item} index={i} onOpen={onOpen} />
+            <FilmFrame key={item.video} item={item} index={i} onOpen={onOpen} />
           ))}
         </div>
 
