@@ -58,9 +58,6 @@ export function About() {
                     className="flex items-baseline justify-between gap-6 border-t border-cream/10 py-5 last:border-b md:py-6"
                   >
                     <span className="flex items-baseline gap-4 md:gap-5">
-                      <span className="font-sans text-[11px] tracking-[0.2em] text-sage">
-                        {s.num}
-                      </span>
                       <span className="font-serif text-2xl leading-tight text-cream md:text-3xl">
                         {s.value}
                       </span>
