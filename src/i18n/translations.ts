@@ -18,9 +18,9 @@ export type WorkItemData = {
 
 const en = {
   seo: {
-    title: "Sanctuary · Videography by Artur",
+    title: "Videographer in Gdańsk | Wedding & event films — Sanctuary by Artur",
     description:
-      "Sanctuary videography by Artur. Gdańsk-based videographer. A sanctuary for your memories: films, directs and edits stories for those who want to keep the feeling.",
+      "Videographer based in Gdańsk, Poland. Wedding films, event videos and corporate films — directing, filming and editing stories for those who want to keep the feeling. See selected work and book a session.",
   },
   nav: {
     about: "About",
@@ -192,7 +192,7 @@ const en = {
     ] as RichText,
     sub: "Every story deserves a quiet corner. Tell me about the day you want to keep, and I will reply within 24 hours with availability and a clear quote.",
     contactLabel: "Direct line",
-    email: "antonsokol1542@mail.ru",
+    email: "bookmesanctuary@zohomail.eu",
     instagram: "@san_ctuaryy",
     location: "Gdańsk",
     response: "Replies within 24 hours",
@@ -253,9 +253,9 @@ const en = {
 
 const pl: typeof en = {
   seo: {
-    title: "Sanctuary · Wideografia Artura",
+    title: "Wideograf Gdańsk | Filmy ślubne, wydarzenia i korporacyjne — Sanctuary",
     description:
-      "Sanctuary — wideografia Artura. Wideograf z Gdańska. Sanktuarium wspomnień: filmuje, reżyseruje i montuje historie dla tych, którzy chcą zatrzymać uczucie.",
+      "Wideograf w Gdańsku i Trójmieście. Filmowanie ślubów, wydarzeń i filmów korporacyjnych — reżyseria, zdjęcia i montaż dla tych, którzy chcą zatrzymać uczucie. Zobacz realizacje i zarezerwuj termin.",
   },
   nav: {
     about: "O mnie",
@@ -427,7 +427,7 @@ const pl: typeof en = {
     ] as RichText,
     sub: "Każda historia zasługuje na cichy kąt. Opowiedz mi o dniu, który chcesz zatrzymać, a odpowiem w ciągu 24 godzin z terminem i jasną wyceną.",
     contactLabel: "Bezpośredni kontakt",
-    email: "antonsokol1542@mail.ru",
+    email: "bookmesanctuary@zohomail.eu",
     instagram: "@san_ctuaryy",
     location: "Gdańsk",
     response: "Odpowiadam w ciągu 24 godzin",
