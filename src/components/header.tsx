@@ -72,7 +72,6 @@ export function Header() {
   const backdropRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const linksRef = useRef<HTMLElement>(null);
-  const tlRef = useRef<gsap.core.Timeline | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -132,53 +131,45 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  useLayoutEffect(() => {
-    const overlay = menuOverlayRef.current;
+  useEffect(() => {
     const backdrop = backdropRef.current;
     const panel = panelRef.current;
     const linksEl = linksRef.current;
-    if (!overlay || !backdrop || !panel || !linksEl) return;
+    if (!backdrop || !panel || !linksEl) return;
 
     const d = reduce ? 0 : 0.3;
-    const tl = gsap.timeline({ paused: true });
-    tl.to(backdrop, { autoAlpha: 1, duration: d, ease: "power2.out" }, 0);
-    tl.fromTo(
-      panel,
-      { autoAlpha: 0, yPercent: -10, scale: 0.6 },
-      {
-        autoAlpha: 1,
-        yPercent: 0,
-        scale: 1,
-        duration: d,
-        ease: "back.out(2)",
-        transformOrigin: "top right",
-      },
-      0.1
-    );
-    tl.from(
-      gsap.utils.toArray<HTMLElement>("a", linksEl),
-      {
-        opacity: 0,
-        y: 6,
-        duration: d,
-        ease: "power2.out",
-        stagger: reduce ? 0 : 0.05,
-      },
-      0.22
-    );
-    tlRef.current = tl;
+    const links = gsap.utils.toArray<HTMLElement>("a", linksEl);
+    const tl = gsap.timeline();
+    if (open) {
+      tl.to(backdrop, { autoAlpha: 1, duration: d, ease: "power2.out" }, 0);
+      tl.fromTo(
+        panel,
+        { autoAlpha: 0, yPercent: -10, scale: 0.6 },
+        {
+          autoAlpha: 1,
+          yPercent: 0,
+          scale: 1,
+          duration: d,
+          ease: "back.out(2)",
+          transformOrigin: "top right",
+        },
+        0.1
+      );
+      tl.fromTo(
+        links,
+        { opacity: 0, y: 6 },
+        { opacity: 1, y: 0, duration: d, ease: "power2.out", stagger: reduce ? 0 : 0.05 },
+        0.22
+      );
+    } else {
+      tl.to(backdrop, { autoAlpha: 0, duration: d, ease: "power2.in" }, 0);
+      tl.to(panel, { autoAlpha: 0, yPercent: -10, scale: 0.6, duration: d, ease: "power2.in" }, 0);
+      tl.to(links, { opacity: 0, y: 6, duration: d, ease: "power2.in", stagger: reduce ? 0 : 0.03 }, 0);
+    }
     return () => {
       tl.kill();
-      tlRef.current = null;
     };
-  }, [reduce]);
-
-  useEffect(() => {
-    const tl = tlRef.current;
-    if (!tl) return;
-    if (open) tl.timeScale(1).play();
-    else tl.timeScale(1).reverse();
-  }, [open]);
+  }, [open, reduce]);
 
   const anchor = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
