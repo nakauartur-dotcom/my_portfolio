@@ -1,44 +1,43 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-type Locale = "en" | "pl";
-
-const COOKIE = "lang";
-
-function detectLocale(request: NextRequest): Locale {
-  const cookie = request.cookies.get(COOKIE)?.value;
-  if (cookie === "en" || cookie === "pl") return cookie;
-  const accept = request.headers.get("accept-language") ?? "";
-  const primary = accept.split(",")[0]?.split("-")[0]?.trim().toLowerCase() ?? "";
-  return primary === "pl" ? "pl" : "en";
+function clientIp(request: NextRequest): string | null {
+  const fwd = request.headers.get("x-forwarded-for");
+  if (fwd) {
+    const first = fwd.split(",")[0].trim();
+    if (first) return first;
+  }
+  return null;
 }
 
-function hasLocale(pathname: string) {
-  return (
-    pathname === "/en" ||
-    pathname === "/pl" ||
-    pathname.startsWith("/en/") ||
-    pathname.startsWith("/pl/")
-  );
+function allowed(ip: string | null): boolean {
+  const raw = process.env.ALLOWED_ADMIN_IPS;
+  if (!raw) return true;
+  if (!ip) return false;
+  return raw
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .includes(ip);
 }
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (hasLocale(pathname)) return;
+  const isAdminPage = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isAdminApi =
+    pathname === "/api/admin" ||
+    pathname.startsWith("/api/admin/") ||
+    pathname === "/api/videos/hide" ||
+    pathname.startsWith("/api/videos/hide/") ||
+    (pathname === "/api/videos" && request.method !== "GET");
 
-  const locale = detectLocale(request);
-  const url = request.nextUrl.clone();
-  url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+  if (!isAdminPage && !isAdminApi) return NextResponse.next();
 
-  const response = NextResponse.redirect(url);
-  response.cookies.set(COOKIE, locale, {
-    path: "/",
-    maxAge: 60 * 60 * 24 * 365,
-    sameSite: "lax",
-  });
-  return response;
+  if (allowed(clientIp(request))) return NextResponse.next();
+
+  return NextResponse.json({ error: "not found" }, { status: 404 });
 }
 
 export const config = {
-  matcher: ["/((?!_next|api|admin|media|icon\\.png|robots\\.txt|sitemap\\.xml|video-camera\\.png).*)"],
+  matcher: ["/admin/:path*", "/admin", "/api/admin/:path*", "/api/admin", "/api/videos/:path*", "/api/videos"],
 };
