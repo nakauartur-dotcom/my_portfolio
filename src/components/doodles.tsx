@@ -116,7 +116,7 @@ export function StampBadge({
           fill="currentColor"
           stroke="none"
         >
-          <textPath href="#stamp-circle">{text}</textPath>
+          <textPath href="#stamp-circle" textLength={300}>{text}</textPath>
         </text>
       </svg>
       <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
