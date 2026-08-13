@@ -108,11 +108,11 @@ export function StampBadge({
         strokeLinecap="round"
       >
         <defs>
-          <path id="stamp-circle" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" />
+          <path id="stamp-circle" d="M60 60 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0" />
         </defs>
         <text
-          className="font-sans text-[11px] uppercase"
-          style={{ letterSpacing: "0.32em" }}
+          className="font-sans text-[10px] uppercase"
+          style={{ letterSpacing: "0.08em" }}
           fill="currentColor"
           stroke="none"
         >

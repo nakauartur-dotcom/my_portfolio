@@ -327,7 +327,7 @@ const pl: typeof en = {
     label: "Realizacje",
     title: "Wybrane realizacje",
     sub: "Wybór filmów nakręconych i zmontowanych od początku do końca przez jedną parę rąk. Wciśnij play, a potem wróć po więcej.",
-    stamp: "SLOW FRAMES · QUIET CUTS · WARM GRADE ·",
+    stamp: "SPOKOJNE KADRY · CICHE CIĘCIA · CIEPŁY GRADE ·",
     reels: "klisze 35mm",
     items: [
       {
