@@ -514,9 +514,6 @@ function FilmStrip({
           <div className="film-holes absolute left-0 right-0 top-3.5" />
           <div className="film-holes absolute bottom-3.5 left-0 right-0" />
           <StampBadge text={t.work.stamp} className="h-28 w-28 text-sage md:h-32 md:w-32" />
-          <span className="font-hand text-3xl leading-none text-cream md:text-4xl">
-            {t.work.endNote}
-          </span>
         </div>
       </div>
     </div>
