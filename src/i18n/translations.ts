@@ -101,7 +101,7 @@ const en = {
     label: "Selected work",
     title: "Selected work",
     sub: "A selection of films shot and edited end to end by one pair of hands. Press play, then come back for more.",
-    stamp: "SLOW FRAMES · QUIET CUTS · WARM GRADE ·",
+    stamp: "SLOW FRAMES",
     reels: "35mm reels",
     items: [
       {
@@ -327,7 +327,7 @@ const pl: typeof en = {
     label: "Realizacje",
     title: "Wybrane realizacje",
     sub: "Wybór filmów nakręconych i zmontowanych od początku do końca przez jedną parę rąk. Wciśnij play, a potem wróć po więcej.",
-    stamp: "SPOKOJNE KADRY · CICHE CIĘCIA · CIEPŁY GRADE ·",
+    stamp: "SLOW FRAMES",
     reels: "klisze 35mm",
     items: [
       {
