@@ -31,8 +31,7 @@ function isValid(
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email) &&
     typeof b.type === "string" &&
     b.type.trim().length > 0 &&
-    typeof b.message === "string" &&
-    b.message.trim().length >= 10
+    typeof b.message === "string"
   );
 }
 

@@ -18,7 +18,7 @@ export type WorkItemData = {
 
 const en = {
   seo: {
-    title: "Videographer in Gdańsk | Wedding & event films — Sanctuary by Artur",
+    title: "Videographer in Gdańsk | Wedding & event films — ARNAK by Artur Nakau",
     description:
       "Videographer based in Gdańsk, Poland. Wedding films, event videos and corporate films — directing, filming and editing stories for those who want to keep the feeling. See selected work and book a session.",
   },
@@ -28,7 +28,7 @@ const en = {
     book: "Book",
   },
   header: {
-    tagline: "videography by Artur",
+    tagline: "Videography by Artur Nakau",
     cta: "Book a session",
   },
   hero: {
@@ -184,7 +184,7 @@ const en = {
     ] as RichText,
     sub: "Every story deserves a quiet corner. Tell me about the day you want to keep, and I will reply within 24 hours with availability and a clear quote.",
     contactLabel: "Direct line",
-    email: "bookmesanctuary@zohomail.eu",
+    email: "nakauartur@gmail.com",
     instagram: "@san_ctuaryy",
     location: "Gdańsk",
     response: "Replies within 24 hours",
@@ -245,7 +245,7 @@ const en = {
 
 const pl: typeof en = {
   seo: {
-    title: "Wideograf Gdańsk | Filmy ślubne, wydarzenia i korporacyjne — Sanctuary",
+    title: "Wideograf Gdańsk | Filmy ślubne, wydarzenia i korporacyjne — ARNAK",
     description:
       "Wideograf w Gdańsku i Trójmieście. Filmowanie ślubów, wydarzeń i filmów korporacyjnych — reżyseria, zdjęcia i montaż dla tych, którzy chcą zatrzymać uczucie. Zobacz realizacje i zarezerwuj termin.",
   },
@@ -255,7 +255,7 @@ const pl: typeof en = {
     book: "Rezerwacja",
   },
   header: {
-    tagline: "wideografia Artura",
+    tagline: "Wideografia Artura Nakau",
     cta: "Zarezerwuj sesję",
   },
   hero: {
@@ -411,7 +411,7 @@ const pl: typeof en = {
     ] as RichText,
     sub: "Każda historia zasługuje na cichy kąt. Opowiedz mi o dniu, który chcesz zatrzymać, a odpowiem w ciągu 24 godzin z terminem i jasną wyceną.",
     contactLabel: "Bezpośredni kontakt",
-    email: "bookmesanctuary@zohomail.eu",
+    email: "nakauartur@gmail.com",
     instagram: "@san_ctuaryy",
     location: "Gdańsk",
     response: "Odpowiadam w ciągu 24 godzin",

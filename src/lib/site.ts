@@ -1,10 +1,10 @@
-export const SITE_URL = process.env.SITE_URL ?? "https://artur-video.pl";
+export const SITE_URL = process.env.SITE_URL ?? "https://arnakfilms.pl";
 
-export const SITE_NAME = "Sanctuary · Videography by Artur";
-export const SITE_NAME_PL = "Sanctuary · Wideografia Artura";
+export const SITE_NAME = "ARNAK Videography by Artur Nakau";
+export const SITE_NAME_PL = "ARNAK Wideografia Artura Nakau";
 
 export const CONTACT = {
-  email: "bookmesanctuary@zohomail.eu",
+  email: "nakauartur@gmail.com",
   phone: "+48 500 000 000",
   city: "Gdańsk",
   region: "Pomorskie",

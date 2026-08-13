@@ -194,7 +194,7 @@ export function Header() {
         >
           <span className="flex flex-col leading-none">
             <span className="font-serif text-lg tracking-[0.28em] uppercase">
-              Sanctuary
+              ARNAK
             </span>
             <span className="mt-1.5 flex items-center gap-1.5 font-sans text-[10px] tracking-[0.18em] uppercase text-mist">
               <span

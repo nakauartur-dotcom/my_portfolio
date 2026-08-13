@@ -20,8 +20,7 @@ function validate(name: string, email: string, type: string, date: string, messa
   if (!name.trim()) errors.name = true as unknown as string;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = true as unknown as string;
   if (!type) errors.type = true as unknown as string;
-  if (date && Number.isNaN(new Date(date).getTime())) errors.date = true as unknown as string;
-  if (message.trim().length < 10) errors.message = true as unknown as string;
+if (date && Number.isNaN(new Date(date).getTime())) errors.date = true as unknown as string;
   return errors;
 }
 
