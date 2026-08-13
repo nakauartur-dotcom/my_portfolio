@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Fragment } from "react";
 import type { SVGProps } from "react";
 
 function base(props: SVGProps<SVGSVGElement>) {
@@ -116,7 +117,14 @@ export function StampBadge({
           fill="currentColor"
           stroke="none"
         >
-          <textPath href="#stamp-circle">{text}</textPath>
+          <textPath href="#stamp-circle">
+            {text.split("·").map((part, i, arr) => (
+              <Fragment key={i}>
+                {part}
+                {i < arr.length - 1 && <tspan letterSpacing="0.06em"> · </tspan>}
+              </Fragment>
+            ))}
+          </textPath>
         </text>
       </svg>
       <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
