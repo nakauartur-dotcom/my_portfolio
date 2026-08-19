@@ -121,7 +121,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://instagram.com/san_ctuaryy"
+                  href="https://instagram.com/arnak.mov"
                   className="flex items-center gap-2.5 transition-colors hover:text-cream"
                 >
                   <InstagramLogo size={15} />

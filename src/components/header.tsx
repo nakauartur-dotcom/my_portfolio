@@ -231,7 +231,7 @@ export function Header() {
 
         <div className="hidden items-center gap-5 md:flex">
           <a
-            href="https://instagram.com/san_ctuaryy"
+            href="https://instagram.com/arnak.mov"
             target="_blank"
             rel="noreferrer"
             aria-label="Instagram"

@@ -184,7 +184,7 @@ const en = {
     sub: "Every story deserves a quiet corner. Tell me about the day you want to keep, and I will reply within 24 hours with availability and a clear quote.",
     contactLabel: "Direct line",
     email: "nakauartur@gmail.com",
-    instagram: "@san_ctuaryy",
+    instagram: "@arnak.mov",
     location: "Gdańsk",
     response: "Replies within 24 hours",
     form: {
@@ -410,7 +410,7 @@ const pl: typeof en = {
     sub: "Każda historia zasługuje na cichy kąt. Opowiedz mi o dniu, który chcesz zatrzymać, a odpowiem w ciągu 24 godzin z terminem i jasną wyceną.",
     contactLabel: "Bezpośredni kontakt",
     email: "nakauartur@gmail.com",
-    instagram: "@san_ctuaryy",
+    instagram: "@arnak.mov",
     location: "Gdańsk",
     response: "Odpowiadam w ciągu 24 godzin",
     form: {

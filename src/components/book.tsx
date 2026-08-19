@@ -68,7 +68,7 @@ export function Book() {
 
   const contact = [
     { icon: At, label: t.book.email, href: `mailto:${t.book.email}` },
-    { icon: InstagramLogo, label: t.book.instagram, href: "https://instagram.com/san_ctuaryy" },
+    { icon: InstagramLogo, label: t.book.instagram, href: "https://instagram.com/arnak.mov" },
     { icon: MapPin, label: t.book.location },
     { icon: Clock, label: t.book.response },
   ];

@@ -24,7 +24,7 @@ export const CONTACT = {
     "Sa 10:00-16:00",
   ],
   priceRange: "$$",
-  socials: ["https://instagram.com/san_ctuaryy"],
+  socials: ["https://instagram.com/arnak.mov"],
 };
 
 export const SITE_PUBLISHED = "2025-01-01";
