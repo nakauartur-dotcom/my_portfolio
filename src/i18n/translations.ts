@@ -1,4 +1,4 @@
-﻿export type Language = "en" | "pl";
+export type Language = "en" | "pl";
 
 export type RichText = {
   text: string;
@@ -18,9 +18,9 @@ export type WorkItemData = {
 
 const en = {
   seo: {
-    title: "Videographer in Gdańsk | Wedding & event films — ARNAK by Artur Nakau",
+    title: "Videographer in Gdańsk | Commercial films, Reels & events | ARNAK",
     description:
-      "Videographer based in Gdańsk, Poland. Wedding films, event videos and corporate films — directing, filming and editing stories for those who want to keep the feeling. See selected work and book a session.",
+      "Professional commercial films, Reels and event video coverage. Filming, editing and post-production for companies, brands and individual clients. Gdańsk and the Tricity.",
   },
   nav: {
     about: "About",
@@ -92,8 +92,8 @@ const en = {
       },
       {
         title: "Sound",
-        value: "Hollyland Lark M2",
-        note: "Tiny wireless microphones with a 300 m range and 48 kHz/24-bit audio. The voice stays close even when the camera stays far.",
+        value: "DJI Mic Mini 2S",
+        note: "A wireless microphone system with AI noise reduction, 32-bit float recording and built-in storage. Clean, professional sound in any conditions.",
       },
     ],
   },
@@ -104,6 +104,15 @@ const en = {
     stamp: "SLOW FRAMES · QUIET CUTS · WARM GRADE ·",
     reels: "35mm reels",
     items: [
+      {
+        title: "Beauty of pilates",
+        category: "Commercial",
+        duration: "0:22",
+        video: "/media/IMG_1855.MP4",
+        poster: "/media/posters/IMG_1855.jpg",
+        span: "wide",
+        ratio: "portrait",
+      },
       {
         title: "The art of night work",
         category: "Commercial",
@@ -203,7 +212,7 @@ const en = {
     contactLabel: "Direct line",
     email: "nakauartur@gmail.com",
     instagram: "@arnak.mov",
-    location: "Gdańsk",
+    location: "Gdańsk and the Tricity",
     response: "Replies within 24 hours",
     form: {
       name: "Name",
@@ -214,7 +223,7 @@ const en = {
       namePlaceholder: "Type here, e.g. Anna Kowalska",
       emailPlaceholder: "Type here, e.g. anna@example.com",
       messagePlaceholder: "Type here, e.g. a garden wedding near Gdańsk in July",
-      types: ["Wedding", "Event", "Commercial", "Music video", "Documentary", "Other"],
+      types: ["Wedding", "Event", "Commercial", "Reels", "Music video", "Documentary", "Other"],
       calendar: {
         months: [
           "January",
@@ -262,9 +271,9 @@ const en = {
 
 const pl: typeof en = {
   seo: {
-    title: "Wideograf Gdańsk | Filmy ślubne, wydarzenia i korporacyjne — ARNAK",
+    title: "Wideograf Gdańsk | Filmy reklamowe, Reels i eventy | ARNAK",
     description:
-      "Wideograf w Gdańsku i Trójmieście. Filmowanie ślubów, wydarzeń i filmów korporacyjnych — reżyseria, zdjęcia i montaż dla tych, którzy chcą zatrzymać uczucie. Zobacz realizacje i zarezerwuj termin.",
+      "Profesjonalne filmy reklamowe, Reels i relacje wideo z eventów. Nagrania, montaż i postprodukcja dla firm, marek i klientów indywidualnych. Gdańsk i Trójmiasto.",
   },
   nav: {
     about: "O mnie",
@@ -336,8 +345,8 @@ const pl: typeof en = {
       },
       {
         title: "Dźwięk",
-        value: "Hollyland Lark M2",
-        note: "Malutkie bezprzewodowe mikrofony o zasięgu 300 m i audio 48 kHz/24-bit. Głos zostaje blisko, nawet gdy kamera stoi daleko.",
+        value: "DJI Mic Mini 2S",
+        note: "Bezprzewodowy system mikrofonowy z redukcją szumów AI, nagrywaniem 32-bit float i wbudowaną pamięcią. Czysty, profesjonalny dźwięk w każdych warunkach.",
       },
     ],
   },
@@ -349,7 +358,16 @@ const pl: typeof en = {
     reels: "klisze 35mm",
     items: [
       {
-        title: "The art of night work",
+        title: "Piękno pilatesu",
+        category: "Commercial",
+        duration: "0:22",
+        video: "/media/IMG_1855.MP4",
+        poster: "/media/posters/IMG_1855.jpg",
+        span: "wide",
+        ratio: "portrait",
+      },
+      {
+        title: "Sztuka pracy nocnej",
         category: "Commercial",
         duration: "0:24",
         video: "/media/IMG_1208.MP4",
@@ -368,7 +386,7 @@ const pl: typeof en = {
         ratio: "video",
       },
       {
-        title: "Always with me",
+        title: "Zawsze ze mną",
         category: "Commercial",
         duration: "0:09",
         video:
@@ -378,7 +396,7 @@ const pl: typeof en = {
         ratio: "portrait",
       },
       {
-        title: "For music band",
+        title: "Dla zespołu muzycznego",
         category: "Music video",
         duration: "0:15",
         video:
@@ -398,7 +416,7 @@ const pl: typeof en = {
         ratio: "video",
       },
       {
-        title: "For Cut & Punch",
+        title: "Dla Cut & Punch",
         category: "Commercial",
         duration: "0:17",
         video:
@@ -427,7 +445,7 @@ const pl: typeof en = {
         ratio: "video",
       },
       {
-        title: "Trust the process",
+        title: "Zaufaj procesowi",
         category: "Commercial",
         duration: "0:17",
         video: "/media/IMG_1505.MP4",
@@ -447,7 +465,7 @@ const pl: typeof en = {
     contactLabel: "Bezpośredni kontakt",
     email: "nakauartur@gmail.com",
     instagram: "@arnak.mov",
-    location: "Gdańsk",
+    location: "Gdańsk i Trójmiasto",
     response: "Odpowiadam w ciągu 24 godzin",
     form: {
       name: "Imię i nazwisko",
@@ -458,7 +476,7 @@ const pl: typeof en = {
       namePlaceholder: "Wpisz tutaj, np. Anna Kowalska",
       emailPlaceholder: "Wpisz tutaj, np. anna@example.com",
       messagePlaceholder: "Wpisz tutaj, np. ślub w ogrodzie pod Gdańskiem w lipcu",
-      types: ["Ślub", "Event", "Reklama", "Teledysk", "Dokument", "Inne"],
+      types: ["Ślub", "Event", "Reklama", "Reels", "Teledysk", "Dokument", "Inne"],
       calendar: {
         months: [
           "Styczeń",

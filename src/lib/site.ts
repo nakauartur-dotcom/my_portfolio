@@ -1,7 +1,7 @@
 export const SITE_URL = process.env.SITE_URL ?? "https://www.arnakfilms.pl";
 
-export const SITE_NAME = "ARNAK Videography by Artur Nakau";
-export const SITE_NAME_PL = "ARNAK Wideografia Artura Nakau";
+export const SITE_NAME = "Artur Nakau | Reels, Commercial Films & Events – Gdańsk/Tricity";
+export const SITE_NAME_PL = "Artur Nakau | Reels, Filmy Reklamowe i Eventy – Gdańsk/Trójmiasto";
 
 export const CONTACT = {
   email: "nakauartur@gmail.com",

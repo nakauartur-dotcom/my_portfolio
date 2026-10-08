@@ -16,6 +16,11 @@ const KIT_ART = [
   "/media/icons/mic.webp",
 ];
 
+// nudge the artwork up from the geometric row centre: the drawings carry their
+// visual weight at the bottom, and at the last row the icon used to hang below
+// the end of the sage rule
+const ICON_RAISE = 34;
+
 export function EquipmentShowcase({
   kit,
 }: {
@@ -34,6 +39,7 @@ export function EquipmentShowcase({
     if (!rows.length) return;
 
     let centers: number[] = [];
+    let active = -1;
     const measure = () => {
       centers = rows.map(
         (r) =>
@@ -41,7 +47,22 @@ export function EquipmentShowcase({
       );
       slides.forEach((s, i) => {
         const top = rows[i].offsetTop + rows[i].offsetHeight / 2;
-        gsap.set(s, { top, yPercent: -50 });
+        gsap.set(s, { top, yPercent: -50, y: -ICON_RAISE });
+      });
+      if (active >= 0) fillTo(active);
+    };
+
+    // the sage rule must always cover the row it points at, otherwise the
+    // artwork hangs below the end of the line
+    const fillTo = (i: number) => {
+      const host = fill?.parentElement;
+      if (!fill || !host || !host.clientHeight) return;
+      const ratio = (rows[i].offsetTop + rows[i].offsetHeight + 6) / host.clientHeight;
+      gsap.to(fill, {
+        scaleY: Math.min(1, Math.max(ratio, 1 / rows.length)),
+        duration: 0.45,
+        ease: "power2.out",
+        overwrite: true,
       });
     };
 
@@ -57,7 +78,6 @@ export function EquipmentShowcase({
     gsap.set(slides, { autoAlpha: 0 });
     gsap.set(fill, { scaleY: 1 / rows.length, transformOrigin: "top left" });
 
-    let active = -1;
     const activate = (i: number) => {
       if (i === active) return;
       if (active >= 0) {
@@ -68,6 +88,7 @@ export function EquipmentShowcase({
       gsap.to(rows[i], { autoAlpha: 1, duration: 0.25, overwrite: true });
       if (slides[i])
         gsap.to(slides[i], { autoAlpha: 1, duration: 0.25, overwrite: true });
+      fillTo(i);
       active = i;
     };
 
@@ -76,7 +97,7 @@ export function EquipmentShowcase({
       start: "top 55%",
       end: "bottom 55%",
       onRefresh: measure,
-      onUpdate: (self) => {
+      onUpdate: () => {
         const focus = window.scrollY + window.innerHeight * 0.55;
         let best = 0;
         let bestD = Infinity;
@@ -88,9 +109,6 @@ export function EquipmentShowcase({
           }
         });
         activate(best);
-        gsap.set(fill, {
-          scaleY: 1 / rows.length + self.progress * (1 - 1 / rows.length),
-        });
       },
     });
 
