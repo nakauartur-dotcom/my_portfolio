@@ -105,6 +105,24 @@ const en = {
     reels: "35mm reels",
     items: [
       {
+        title: "Beauty of pilates",
+        category: "Commercial",
+        duration: "0:22",
+        video: "/media/IMG_2069.MP4",
+        poster: "/media/posters/IMG_2069.jpg",
+        span: "wide",
+        ratio: "portrait",
+      },
+      {
+        title: "Celebration",
+        category: "Event",
+        duration: "0:40",
+        video: "/media/IMG_1924.MP4",
+        poster: "/media/posters/IMG_1924.jpg",
+        span: "wide",
+        ratio: "portrait",
+      },
+      {
         title: "The art of night work",
         category: "Commercial",
         duration: "0:24",
@@ -348,6 +366,24 @@ const pl: typeof en = {
     stamp: "SPOKOJNE KADRY · CICHE CIĘCIA · CIEPŁY GRADE ·",
     reels: "klisze 35mm",
     items: [
+      {
+        title: "Piękno pilatesu",
+        category: "Commercial",
+        duration: "0:22",
+        video: "/media/IMG_2069.MP4",
+        poster: "/media/posters/IMG_2069.jpg",
+        span: "wide",
+        ratio: "portrait",
+      },
+      {
+        title: "Uroczystość",
+        category: "Event",
+        duration: "0:40",
+        video: "/media/IMG_1924.MP4",
+        poster: "/media/posters/IMG_1924.jpg",
+        span: "wide",
+        ratio: "portrait",
+      },
       {
         title: "Sztuka pracy nocnej",
         category: "Commercial",
