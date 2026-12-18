@@ -544,9 +544,9 @@ export function Work() {
 
   return (
     <section id="work" className="relative">
-      <div className="mx-auto max-w-[1400px] px-5 pt-24 md:px-8 md:pt-36">
+      <div className="mx-auto max-w-[1400px] px-5 pt-6 md:px-8 md:pt-36">
         <SectionHeading
-          index="02"
+          index="01"
           label={t.work.label}
           title={t.work.title}
           sub={t.work.sub}

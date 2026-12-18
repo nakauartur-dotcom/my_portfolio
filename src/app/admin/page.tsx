@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { UploadedVideo } from "@/lib/videos";
+import { translations } from "@/i18n/translations";
 
 type Status = "idle" | "sending" | "done";
 
@@ -20,15 +21,7 @@ export default function AdminPage() {
   const [hidden, setHidden] = useState<string[]>([]);
   const [listError, setListError] = useState("");
 
-  const DEFAULT_VIDEOS = [
-    { title: "The art of night work", video: "/media/IMG_1208.MP4" },
-    { title: "Black Afgano", video: "/media/IMG_0102.MP4" },
-    { title: "Always with me", video: "/media/IMG_0107.MP4" },
-    { title: "For music band", video: "/media/IMG_0363.MP4" },
-    { title: "Marie Ceramics", video: "/media/IMG_0554.MP4" },
-    { title: "For Cut & Punch", video: "/media/IMG_0925.MP4" },
-    { title: "Elektroniczny Cybuch", video: "/media/IMG_0979.MP4" },
-  ];
+  const DEFAULT_VIDEOS = translations.en.work.items;
 
   const load = useCallback(() => {
     fetch("/api/videos")

@@ -8,8 +8,8 @@ import { Squiggle } from "@/components/doodles";
 import { scrollToId, scrollToTop } from "@/lib/scroll";
 
 const NAV_LINKS = [
-  { id: "about", key: "about" as const },
   { id: "work", key: "work" as const },
+  { id: "about", key: "about" as const },
   { id: "book", key: "book" as const },
 ];
 

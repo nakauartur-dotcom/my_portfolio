@@ -12,10 +12,10 @@ export function About() {
   return (
     <section
       id="about"
-      className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pt-6 md:px-8 md:pt-36"
+      className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pt-6 pb-24 md:px-8 md:pt-36 md:pb-36"
     >
       <SectionHeading
-        index="01"
+        index="02"
         label={t.about.label}
         title={
           <RichHeading

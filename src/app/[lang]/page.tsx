@@ -1,7 +1,7 @@
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
-import { About } from "@/components/about";
 import { Work } from "@/components/work";
+import { About } from "@/components/about";
 import { Book } from "@/components/book";
 import { Footer } from "@/components/footer";
 
@@ -11,8 +11,8 @@ export default function Home() {
       <Header />
       <main className="relative z-10 flex-1 bg-night">
         <Hero />
-        <About />
         <Work />
+        <About />
         <Book />
       </main>
       <Footer />

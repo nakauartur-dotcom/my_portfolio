@@ -20,8 +20,8 @@ import type { Language } from "@/i18n/translations";
 gsap.registerPlugin(ScrollTrigger);
 
 const NAV_ITEMS = [
-  { id: "about", key: "about" as const },
   { id: "work", key: "work" as const },
+  { id: "about", key: "about" as const },
   { id: "book", key: "book" as const },
 ];
 
